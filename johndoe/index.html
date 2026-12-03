@@ -708,13 +708,13 @@
   <div class="soft-head">
     <h2 id="nxmg-name" lang="ja">MEGA-SCSI 用 Nextor 3</h2>
     <h2 id="nxmg-name-en" lang="en">Nextor 3 for MEGA-SCSI</h2>
-    <span class="ver">v1.0.1 · Nextor 3.0 · 2026-11-24</span>
+    <span class="ver">v1.0.2 · Nextor 3.0.1 · 2026-12-03</span>
     <span class="platform">MSX2 以降 · MEGA-SCSI</span>
   </div>
   <p class="tagline" lang="ja">ドライバのなかった MEGA-SCSI で、Nextor 3 を動かす</p>
   <p class="tagline" lang="en">Run Nextor 3 on the MEGA-SCSI, which never had a driver</p>
-  <p lang="ja">似非職人工房の SCSI カートリッジ MEGA-SCSI は、カーネルを SRAM に入れて動きます。そこで Nextor 3 用のドライバを作り、Nextor 3.0 のカーネルと合わせた 128KB の ROM イメージにしました。インストーラ NXMGINST で SRAM に書き込めば、MEGA-SCSI が Nextor 3 のカートリッジになります。SRAM 全体のバックアップを取っておけば、元のカーネルにも戻せます。対象はノーマル版 MEGA-SCSI(アスキー製メガロムコントローラ互換)と SCC 付き版 MEGA-SCSI(コナミ製メガロムコントローラ使用、通称 WAVE-SCSI)です。オリジナルの MEGA-SCSI(MSX-DOS2 カーネルベース)が SRAM に作っていた似非 RAM ディスクにも対応しました。SRAM の 128KB 以降を「SRAM ディスク」として使い、インストーラがフォーマットと NEXTOR.SYS / COMMAND3.COM の書き込みまで行うので、そこから Nextor 3 が起動します。</p>
-  <p lang="en">The MEGA-SCSI, an SCSI cartridge by ESE Artists' Factory, runs its kernel from SRAM. So I wrote a Nextor 3 driver for it and combined it with the Nextor 3.0 kernel into a 128 KB ROM image. Write it to the SRAM with the NXMGINST installer and the MEGA-SCSI becomes a Nextor 3 cartridge. With a backup of the whole SRAM you can go back to the original kernel. For the normal MEGA-SCSI (ASCII-compatible MegaROM controller) and the MEGA-SCSI with SCC (Konami MegaROM controller, known as WAVE-SCSI). The ESE RAM disk that the original MEGA-SCSI (with its MSX-DOS2 based kernel) makes in its SRAM is now supported too: the SRAM after the first 128 KB becomes an "SRAM disk". The installer formats it and copies NEXTOR.SYS / COMMAND3.COM onto it, so Nextor 3 boots from it.</p>
+  <p lang="ja">似非職人工房の SCSI カートリッジ MEGA-SCSI は、カーネルを SRAM に入れて動きます。そこで Nextor 3 用のドライバを作り、Nextor 3.0.1 のカーネルと合わせた 128KB の ROM イメージにしました。インストーラ NXMGINST で SRAM に書き込めば、MEGA-SCSI が Nextor 3 のカートリッジになります。SRAM 全体のバックアップを取っておけば、元のカーネルにも戻せます。対象はノーマル版 MEGA-SCSI(アスキー製メガロムコントローラ互換)と SCC 付き版 MEGA-SCSI(コナミ製メガロムコントローラ使用、通称 WAVE-SCSI)です。オリジナルの MEGA-SCSI(MSX-DOS2 カーネルベース)が SRAM に作っていた似非 RAM ディスクにも対応しました。SRAM の 128KB 以降を「SRAM ディスク」として使い、インストーラがフォーマットと NEXTOR.SYS / COMMAND3.COM の書き込みまで行うので、そこから Nextor 3 が起動します。</p>
+  <p lang="en">The MEGA-SCSI, an SCSI cartridge by ESE Artists' Factory, runs its kernel from SRAM. So I wrote a Nextor 3 driver for it and combined it with the Nextor 3.0.1 kernel into a 128 KB ROM image. Write it to the SRAM with the NXMGINST installer and the MEGA-SCSI becomes a Nextor 3 cartridge. With a backup of the whole SRAM you can go back to the original kernel. For the normal MEGA-SCSI (ASCII-compatible MegaROM controller) and the MEGA-SCSI with SCC (Konami MegaROM controller, known as WAVE-SCSI). The ESE RAM disk that the original MEGA-SCSI (with its MSX-DOS2 based kernel) makes in its SRAM is now supported too: the SRAM after the first 128 KB becomes an "SRAM disk". The installer formats it and copies NEXTOR.SYS / COMMAND3.COM onto it, so Nextor 3 boots from it.</p>
   <p lang="ja">Nextor のリポジトリの「<a href="https://github.com/Konamiman/Nextor/blob/master/docs/Nextor_3.0_Known_Drivers.md">Nextor 3.0 Known Drivers</a>」(Nextor 3 用ドライバの一覧)に掲載されました(2026-11)。</p>
   <p lang="en">It is listed on the <a href="https://github.com/Konamiman/Nextor/blob/master/docs/Nextor_3.0_Known_Drivers.md">Nextor 3.0 Known Drivers</a> page of the Nextor repository (November 2026).</p>
 
@@ -796,14 +796,19 @@
     <p>Update 3: someone in the know reported "the retail 256 KB model shows up as 512 KB" and "MSX-DOS 1 won't boot." The retail 256 KB model has empty banks followed by a copy of the first half, and that fooled the size check completely. New size check, the boot code added, and that is v1.0.1. The client's "there are home-made 768 KB ones too, you know?" is covered as well. The person who reported it also tested the fix on real hardware, so for once the client had nothing to do.</p>
   </div>
 
-  <p class="caution" lang="ja"><strong>注意:</strong> 2026-11-01 公開の Nextor 3.0(正式版)のカーネルで作り直しました。v1.0 の SRAM ディスクは、v1.0.1 のインストーラで作り直してください(製品版 256KB では、v1.0 の SRAM ディスクの 128KB より後ろに書いたファイルは残っていません)。非公式のソフトです。SRAM を書き換えるので、元のカーネルに戻したい人は必ず <code>/B</code> でバックアップを取ってください。使用は自己責任でお願いします。開発報告は日本語のみです(説明書は英語版もあります)。</p>
-  <p class="caution" lang="en"><strong>Note:</strong> Rebuilt with the kernel of Nextor 3.0, the final release of 2026-11-01. Make SRAM disks created by v1.0 again with the v1.0.1 installer (on the retail 256 KB model, files written past the first 128 KB of a v1.0 SRAM disk were not kept). Unofficial software. It rewrites the SRAM, so if you may want the original kernel back, make a backup with <code>/B</code>. Use at your own risk. The report is in Japanese only; the manual is also in English.</p>
+  <p class="caution" lang="ja"><strong>注意:</strong> v1.0.2 は 2026-12-01 公開の Nextor 3.0.1 のカーネルで作り直したものです(ドライバは v1.0.1 と同じ。SRAM ディスクはそのままでよい)。v1.0 の SRAM ディスクは、v1.0.1 のインストーラで作り直してください(製品版 256KB では、v1.0 の SRAM ディスクの 128KB より後ろに書いたファイルは残っていません)。非公式のソフトです。SRAM を書き換えるので、元のカーネルに戻したい人は必ず <code>/B</code> でバックアップを取ってください。使用は自己責任でお願いします。開発報告は日本語のみです(説明書は英語版もあります)。</p>
+  <p class="caution" lang="en"><strong>Note:</strong> v1.0.2 is a rebuild with the kernel of Nextor 3.0.1, released 2026-12-01 (same driver as v1.0.1; the SRAM disk can stay as it is). Make SRAM disks created by v1.0 again with the v1.0.1 installer (on the retail 256 KB model, files written past the first 128 KB of a v1.0 SRAM disk were not kept). Unofficial software. It rewrites the SRAM, so if you may want the original kernel back, make a backup with <code>/B</code>. Use at your own risk. The report is in Japanese only; the manual is also in English.</p>
 
   <div class="links">
     <a class="btn primary" href="nxmg.zip" download><span lang="ja">ダウンロード</span><span lang="en">Download</span> <small>zip · 160 KB</small></a>
     <a class="btn ghost" href="nxmg.html"><span lang="ja">開発報告</span><span lang="en">Report (Japanese)</span></a>
     <a class="btn ghost" href="nxmg_readme.html"><span lang="ja">説明書</span><span lang="en">Manual (Japanese)</span></a>
     <a class="btn ghost" href="nxmg_readme_en.html"><span lang="ja">説明書(英語)</span><span lang="en">Manual (English)</span></a>
+  </div>
+  <p lang="ja">過去の版(各 zip に、その版の ROM、インストーラ、説明書が入っています):</p>
+  <p lang="en">Earlier versions (each zip holds the ROMs, installer and manuals of that version):</p>
+  <div class="links">
+    <a class="btn ghost" href="nxmg-v1.0.1-nextor3.0.zip" download>v1.0.1 <small>Nextor 3.0 · zip · 160 KB</small></a>
   </div>
 </section>
 
