@@ -873,17 +873,19 @@
   <p lang="ja">HRA! 氏の V9968(カートリッジ、または本体の VDP)で動く別ビルドです。操作と設定は上の通常版と同じで、画面を 512x424 にして、字を V9968 のコマンドで描きます。プログラムの名前は NM68.COM と NM68.OVL なので、通常版と同じディレクトリに置けます。</p>
   <p lang="en">A separate build for HRA!'s V9968 (the cartridge, or a machine whose VDP is a V9968). Keys and settings are those of the normal version above; the screen is 512x424 and the text is drawn by V9968 commands. The program files are NM68.COM and NM68.OVL, so they can lie in the same directory as the normal version.</p>
   <ul lang="ja">
-    <li>512x424(インターレース)、1 行 12 ドット、35 行。半角 6x12、全角 12x12 の字(MSX-View のフォント)で、一覧は 1 サイド 26 行(通常版は 17 行)</li>
+    <li>512x424(インターレース)、1 行 12 ドット、35 行。半角 6x12、全角 12x12 の字で、一覧は 1 サイド 26 行(通常版は 17 行)</li>
+    <li>12 ドットのフォント(NMFONT12.DAT、東雲フォント)を同梱。本体に MSX-View のフォント ROM があれば、そちらを使う</li>
     <li>確認したのは、FS-A1ST(MSX-View のフォントを内蔵したもの)+ V9968 カートリッジです。本体の VDP が V9968 の構成などは確かめていません。くわしくは説明にあります</li>
     <li>V9968 は開発中のため、今後の変更で動かなくなることがあります</li>
   </ul>
   <ul lang="en">
-    <li>512x424 (interlaced), rows of 12 dots, 35 rows. Half-width characters of 6x12 and full-width ones of 12x12 dots (the font of MSX-View); 26 rows per side in the lists (17 in the normal version)</li>
+    <li>512x424 (interlaced), rows of 12 dots, 35 rows. Half-width characters of 6x12 and full-width ones of 12x12 dots; 26 rows per side in the lists (17 in the normal version)</li>
+    <li>A 12-dot font is included (NMFONT12.DAT, the Shinonome font). The font ROM of MSX-View is used instead when the machine has one</li>
     <li>Tested on an FS-A1ST (one with the MSX-View font built in) with the V9968 cartridge. A machine whose own VDP is a V9968 and some other set-ups are not tested; the notes tell more</li>
     <li>The V9968 is still under development; later changes to it may break this build</li>
   </ul>
   <div class="links">
-    <a class="btn primary" href="NM-V9968-v0.99o-20261205.zip" download><span lang="ja">V9968 版をダウンロード</span><span lang="en">Download the V9968 build</span> <small>zip · 229 KB</small></a>
+    <a class="btn primary" href="NM-V9968-v0.99o-20261205.zip" download><span lang="ja">V9968 版をダウンロード</span><span lang="en">Download the V9968 build</span> <small>zip · 291 KB</small></a>
     <a class="btn ghost" href="nm68_readme.html" lang="ja">V9968 版の説明</a>
     <a class="btn ghost" href="nm68_readme.html" lang="en">Notes on the V9968 build (Japanese)</a>
   </div>
@@ -1018,8 +1020,8 @@
   <p lang="en">EVASD / EV9SD / EV6SD are based on EVASD (ESE Video Authorizer) from d4.princess.ne.jp. The MegaFlashROM SCC+ SD read timing is based on notes and real-hardware tests by Manuel Pazos. The converter contains Python, numpy and Pillow (licenses in the LICENSES folder of the package).</p>
   <p lang="ja">MCPLAYERのドライバの番地などは、Roberto Vargasさんによる幻影都市のドライバの逆アセンブル(Manuel Pazosさんのサイトで公開されている mcdrv.asm)と突き合わせて求めました。Thanks: Manuel Pazos(MCDRV.COM、Windows版 PCPLAYER)、Patriek Lesparre。フォント: 門真なむ氏の「k8x12」「k6x8」。</p>
   <p lang="en">MCPLAYER's driver addresses were found by matching against Roberto Vargas' disassembly of the Illusion City driver (mcdrv.asm, published on Manuel Pazos' website). Thanks: Manuel Pazos (MCDRV.COM, PCPLAYER for Windows), Patriek Lesparre. Fonts: "k8x12" and "k6x8" by Num Kadoma.</p>
-  <p lang="ja">NM の操作と画面は MultiMente(MOGU 氏)にならっています。MultiMente のプログラムとファイルは含みません(MultiMente は <a href="https://www.gigamix.jp/">GIGAMIX さんのサイト</a>で配布されています)。同梱の NMFONT.DAT は、門真 なむ 氏の<a href="https://littlelimit.net/misaki.htm">美咲フォント</a>を変換したものです。View フォントの読み方は「<a href="http://www.yo.rim.or.jp/~anaka/AtoC/index32.htm">Let's use View font</a>」(A to C 氏)の資料によります。</p>
-  <p lang="en">NM's keys and screens follow MultiMente (by MOGU); no MultiMente program or file is included (MultiMente is distributed on the <a href="https://www.gigamix.jp/">GIGAMIX site</a>). The included NMFONT.DAT is converted from the <a href="https://littlelimit.net/misaki.htm">Misaki font</a> by Num Kadoma. Reading the View font follows the "<a href="http://www.yo.rim.or.jp/~anaka/AtoC/index32.htm">Let's use View font</a>" notes by A to C.</p>
+  <p lang="ja">NM の操作と画面は MultiMente(MOGU 氏)にならっています。MultiMente のプログラムとファイルは含みません(MultiMente は <a href="https://www.gigamix.jp/">GIGAMIX さんのサイト</a>で配布されています)。同梱の NMFONT.DAT は、門真 なむ 氏の<a href="https://littlelimit.net/misaki.htm">美咲フォント</a>を変換したものです。V9968 版の NMFONT12.DAT は、<a href="http://openlab.ring.gr.jp/efont/shinonome/">東雲フォント</a>を MSX-View のフォント ROM の並びにした、門真 なむ 氏の「MSXView 漢字カートリッジ互換 ROM」から取り出したものです。View フォントの読み方は「<a href="http://www.yo.rim.or.jp/~anaka/AtoC/index32.htm">Let's use View font</a>」(A to C 氏)の資料によります。</p>
+  <p lang="en">NM's keys and screens follow MultiMente (by MOGU); no MultiMente program or file is included (MultiMente is distributed on the <a href="https://www.gigamix.jp/">GIGAMIX site</a>). The included NMFONT.DAT is converted from the <a href="https://littlelimit.net/misaki.htm">Misaki font</a> by Num Kadoma. NMFONT12.DAT of the V9968 build is taken from Num Kadoma's "MSXView kanji cartridge compatible ROM", which is the <a href="http://openlab.ring.gr.jp/efont/shinonome/">Shinonome font</a> in the layout of the MSX-View font ROM. Reading the View font follows the "<a href="http://www.yo.rim.or.jp/~anaka/AtoC/index32.htm">Let's use View font</a>" notes by A to C.</p>
   <p>All music © MICRO CABIN Corp. Dragon Quest is a registered trademark of SQUARE ENIX CO., LTD. MSX is a trademark of MSX Licensing Corporation.</p>
   <p class="signoff" lang="ja">依頼人へ: 次の注文は、もう少し仕様を固めてから持ってきてください。 — ジョン・ドウ</p>
   <p class="signoff" lang="en">To the client: next time, pin down the spec before you call me. — John Doe</p>

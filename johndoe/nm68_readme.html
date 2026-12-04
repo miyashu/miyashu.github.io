@@ -22,7 +22,7 @@
 <h3 id="h1">入っているもの</h3>
 <p>画面は 512x424(インターレース、FIL)、1 行 12 ドット、35 行です。半角 6x12、全角 12x12 の字を、V9968 のコマンド(LFMM)で描きます。一覧は 1 サイド 26 行です。</p>
 <p>フォルダ <code>NM68</code> に次のファイルがあります。</p>
-<div class="scroll"><table><thead><tr><th>ファイル</th><th>内容</th></tr></thead><tbody><tr><td>NM68.COM</td><td>本体</td></tr><tr><td>NM68.OVL</td><td>本体の残り(NM68.COM と組で使います。別の版のものとは混ぜられません)</td></tr><tr><td>NMFONT.DAT</td><td>8 ドットの漢字フォント</td></tr><tr><td>NMUNI.DAT</td><td>Unicode の表(UTF-8 のテキストと長いファイル名に使います)</td></tr><tr><td>NMCFG.DAT</td><td>設定のサンプル(全部の行がコメントです)</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>ファイル</th><th>内容</th></tr></thead><tbody><tr><td>NM68.COM</td><td>本体</td></tr><tr><td>NM68.OVL</td><td>本体の残り(NM68.COM と組で使います。別の版のものとは混ぜられません)</td></tr><tr><td>NMFONT12.DAT</td><td>12 ドットのフォント(全角 12x12、半角 6x12。東雲フォント)。MSX-View のフォント ROM が無い本体で使います</td></tr><tr><td>NMUNI.DAT</td><td>Unicode の表(UTF-8 のテキストと長いファイル名に使います)</td></tr><tr><td>NMCFG.DAT</td><td>設定のサンプル(全部の行がコメントです)</td></tr></tbody></table></div>
 <p><code>VERSION-V9968.TXT</code> に、版とビルド番号、ファイルの大きさがあります。</p>
 <h3 id="h2">必要なもの</h3>
 <ul><li>V9968。次のどちらかです。
@@ -30,20 +30,20 @@
 <h3 id="h3">使い方</h3>
 <ol><li><code>NM68</code> の中身を、MSX のディスクの 1 つのディレクトリにコピーします。</li><li>そのディレクトリで <code>NM68</code> と打ちます。</li><li>[Q] か [ESC] で終わります。終わる時に、V9968 を元の状態(拡張モードを切り、レジスタに鍵をかけた状態)に戻します。</li></ol>
 <p>MMRET.DAT、MMMCR.DAT、NMCFG.DAT の扱いは通常版と同じです。</p>
-<p>プログラムの名前が通常版(NM.COM、NM.OVL)と違うので、通常版と同じディレクトリに置けます。NMFONT.DAT、NMUNI.DAT、NMCFG.DAT は通常版と共通です。</p>
+<p>プログラムの名前が通常版(NM.COM、NM.OVL)と違うので、通常版と同じディレクトリに置けます。NMUNI.DAT と NMCFG.DAT は通常版と共通です。通常版の NMFONT.DAT(8 ドットのフォント)は、NM68 では使いません。</p>
 <h3 id="h4">通常版との違い</h3>
 <ul><li>画面は 512x424 のインターレースです。1 行 12 ドットで 35 行あり、一覧は 1 サイド 26 行(通常版は 17 行)です。</li><li>ビューアは 12 ドット行だけで、34 行です。[K] キー(字の出し方の切り替え)を押しても変わりません。</li><li>字の出どころは次の順です。
-<ol><li>本体かカートリッジにある MSX-View のフォント ROM(半角 6x12、全角 12x12)</li><li>フォント ROM が無い時は、<code>VIEWFONT.ROM</code> という名前のファイル(下)</li><li>どちらも無い時、またはその字が無い時は、漢字 ROM の 16x16 を縮めた字と、8 ドットの半角</li></ol></li><li>半角の <code>~</code>(7Eh)だけは、いつも 8 ドットの字です。MSX-View のフォントの 7Eh は波線ではなく、ROM によっては空白のためです。</li><li>一度描いた全角の字は VRAM に残し、2 回目からは速く描きます。</li></ul>
-<h4 id="h5">VIEWFONT.ROM(フォント ROM の無い本体で 12x12 の字を使う)</h4>
-<p>MSX-View のフォント ROM のイメージ(ROM の先頭から順に並んだファイル。Extended View font のものも使えます)を、<code>VIEWFONT.ROM</code> という名前で NM68.COM と同じディレクトリ(または <code>%MM%</code> のディレクトリ)に置くと、ROM の代わりに読みます。このパッケージには入っていません。</p>
-<ul><li>フォント ROM がある本体では、このファイルは読みません。ROM に無い字(FS-A1GT 内蔵の 12x12 第二水準など)をファイルから補うこともしません。</li><li>フロッピーディスクに置くと、はじめて出る字のたびに読むので遅くなります。</li></ul>
+<ol><li>本体かカートリッジにある MSX-View のフォント ROM(半角 6x12、全角 12x12)</li><li>フォント ROM が無い時は、<code>VIEWFONT.ROM</code> という名前のファイル(下)</li><li>それも無い時は、同梱の <code>NMFONT12.DAT</code></li><li>どれも無い時、またはその字が無い時は、漢字 ROM の 16x16 を縮めた字と、8 ドットの半角</li></ol></li><li>半角の <code>~</code>(7Eh)だけは、いつも 8 ドットの字です。MSX-View のフォントの 7Eh は波線ではなく(NMFONT12.DAT では上線)、ROM によっては空白のためです。</li><li><code>NMFONT12.DAT</code> と <code>VIEWFONT.ROM</code> は、はじめて出る字のたびにファイルから読みます。フロッピーディスクに置くと遅くなります。</li><li>一度描いた全角の字は VRAM に残し、2 回目からは速く描きます。</li></ul>
+<h4 id="h5">VIEWFONT.ROM(手持ちのフォント ROM のイメージを使う)</h4>
+<p>MSX-View のフォント ROM のイメージ(ROM の先頭から順に並んだファイル。Extended View font のものも使えます)を、<code>VIEWFONT.ROM</code> という名前で NM68.COM と同じディレクトリ(または <code>%MM%</code> のディレクトリ)に置くと、ROM の代わりに読みます。このパッケージには入っていません。無ければ、同梱の <code>NMFONT12.DAT</code> を使います。</p>
+<ul><li>フォント ROM がある本体では、このファイルは読みません。ROM に無い字(FS-A1GT 内蔵の 12x12 第二水準など)をファイルから補うこともしません。</li></ul>
 <h3 id="h6">確認した範囲</h3>
 <div class="scroll"><table><thead><tr><th>構成</th><th>結果</th></tr></thead><tbody><tr><td>FS-A1ST(MSX-View のフォントを内蔵したもの)+ V9968 カートリッジ、Nextor</td><td>一覧、ビューア、窓、マクロの一覧、外部コマンドからの戻り、スクリーンセーバー、ディスク交換の表示、全角のファイル名を確認</td></tr><tr><td>openMSX(FS-A1ST / FS-A1GT + V9968 カートリッジ)</td><td>配置、レジスタ、VRAM に入る字形を確認(このエミュレータは字を描くコマンドに対応していないので、字は表示されません)</td></tr></tbody></table></div>
 <p>確かめていないもの:</p>
 <ul><li>本体の VDP が V9968 の構成。</li><li>フォント ROM の無い本体に <code>VIEWFONT.ROM</code> を置いた構成の実機(openMSX で、VRAM に入る字形だけ確認)。</li><li>MSX-View 付属のフォント ROM にある第二水準の 3 か所のずれ(64 区 1〜6 点、66 区 1 点、84 区 1〜4 点)の補正の、実機での表示(openMSX で確認)。</li></ul>
 <p>気付いたことがあれば、構成(本体、V9968 のつなぎ方、DOS、フォント)と一緒に教えてください。</p>
 <h3 id="h7">クレジット</h3>
-<ul><li>NMFONT.DAT は、門真なむ氏の美咲フォントから変換したものです。 https://littlelimit.net/misaki.htm</li><li>View フォントの読み方は、A to C 氏の「Let's use View font」によります。 http://www.yo.rim.or.jp/~anaka/AtoC/index32.htm</li><li>キーの割り当ては MultiMente(MM、MOGU 氏作)にならっています。MultiMente のプログラムやファイルは使っておらず、このパッケージにも入っていません。</li></ul>
+<ul><li>NMFONT12.DAT は、東雲フォント(12 ドット ゴシック体)を MSX-View のフォント ROM の並びにした、門真なむ氏の「MSXView 漢字カートリッジ互換 ROM」(2021-05-05 版)から、12x12 の部分を取り出したものです。どちらも自由に利用、改変、再配布できます。 http://openlab.ring.gr.jp/efont/shinonome/ 、 http://littlelimit.net/</li><li>View フォントの読み方は、A to C 氏の「Let's use View font」によります。 http://www.yo.rim.or.jp/~anaka/AtoC/index32.htm</li><li>キーの割り当ては MultiMente(MM、MOGU 氏作)にならっています。MultiMente のプログラムやファイルは使っておらず、このパッケージにも入っていません。</li></ul>
 <p>非公式のソフトウェアです。自己責任で使ってください。</p>
 </main>
 </div>
