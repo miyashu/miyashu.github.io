@@ -776,6 +776,7 @@
         <li>色、拡張子別の色分け、半角フォント、キーの置き換え、スクリーンセーバーなどの設定(NMCFG.DAT、環境変数)</li>
         <li>漢字を使わない ANK 専用の動作(<code>KANJI = OFF</code>。日本語仕様でない本体では自動)。この時は NM.COM と NM.OVL だけで動く</li>
         <li>ドライブが 1 台の本体で A: と B: を使い分ける時の、ディスクの入れ替えの案内</li>
+        <li>ESERAMair(bucchi 氏作の WiFi 付き似非 RAM ディスク)があれば、起動時にそこから時刻を取って時計を合わせる(<code>NTP = ON</code>)。現時点での ESERAMair の作りに合わせたものなので、将来、変更されたり使えなくなったりする可能性があります</li>
       </ul>
       <ul lang="en">
         <li>Two sides. [TAB] changes the active side, [SHIFT]+[TAB] swaps them, [F5] shows one side on the whole screen; a setting starts NM that way (<code>SIDES = 1</code>)</li>
@@ -790,6 +791,7 @@
         <li>Settings (NMCFG.DAT, environment): colours, colours by extension, a font file for half-width characters, key mapping, screen saver and more</li>
         <li>ANK mode without kanji (<code>KANJI = OFF</code>; automatic on machines that are not Japanese models). Then NM.COM and NM.OVL are all it needs</li>
         <li>The "insert disk" prompt when one drive stands for A: and B:</li>
+        <li>With an ESERAMair (the WiFi ESE-RAM cartridge by bucchi), NM can set the clock from it at start-up (<code>NTP = ON</code>). This follows how the ESERAMair works at present; it may change or stop working in the future</li>
       </ul>
       <h3 lang="ja">持たないもの、まだのもの</h3>
       <h3 lang="en">Not included, not yet done</h3>
@@ -822,12 +824,14 @@
       <ul lang="ja">
         <li>実機: FS-A1GT + MegaFlashROM SCC+ SD(Nextor 2)で v0.99 までの各機能。それまでの版で FS-A1ST、MSX2 の FS-A1FM、MEGA-SCSI の MSX-DOS2</li>
         <li>v0.99o で足した 2 つ(起動時の 1 画面、小文字の名前)は、実機の Nextor 3(SD カード)で確認</li>
+        <li>ESERAMair の似非 RAM ディスク(MSX-DOS2)からの起動でも確認(時刻合わせ、V9968 版の小文字の名前)</li>
         <li>openMSX: MSX-DOS2、Nextor 2.1、Nextor 3 で、キー操作を自動で流す試験</li>
         <li>128KB の本体では確認できていません</li>
       </ul>
       <ul lang="en">
         <li>Real hardware: the features up to v0.99 on an FS-A1GT with a MegaFlashROM SCC+ SD (Nextor 2). Earlier versions on an FS-A1ST, an FS-A1FM (MSX2) and MSX-DOS2 on a MEGA-SCSI</li>
         <li>The two additions of v0.99o (one side at start-up, names in lower case): real hardware with Nextor 3 (SD card)</li>
+        <li>Also started from the ESE-RAM disk of an ESERAMair (MSX-DOS2): the clock, and the lower-case names in the V9968 build</li>
         <li>openMSX: scripted key tests on MSX-DOS2, Nextor 2.1 and Nextor 3</li>
         <li>Not tested on a machine with 128 KB of RAM</li>
       </ul>
