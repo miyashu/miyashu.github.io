@@ -735,8 +735,8 @@
 <section class="soft" id="nm" aria-labelledby="nm-name">
   <div class="soft-head">
     <h2 id="nm-name">NM (Next Maintenance)</h2>
-    <span class="ver" lang="ja">v0.99o 評価版 · 2026-12-04</span>
-    <span class="ver" lang="en">v0.99o evaluation · 2026-12-04</span>
+    <span class="ver" lang="ja">v0.99p 評価版 · 2026-12-05</span>
+    <span class="ver" lang="en">v0.99p evaluation · 2026-12-05</span>
     <span class="platform">MSX2 以降 · MSX-DOS2 / Nextor</span>
   </div>
   <p class="tagline" lang="ja">MSX-DOS2 と Nextor で動く、左右 2 画面のファイル管理ツール</p>
@@ -764,10 +764,10 @@
       <h3 lang="ja">できること</h3>
       <h3 lang="en">Features</h3>
       <ul lang="ja">
-        <li>左右 2 画面。[TAB] で操作する側を替え、[SHIFT]+[TAB] で左右を入れ替え。[F5] で 1 画面表示にもなる。設定で、起動時から 1 画面にもできる(<code>SIDES = 1</code>)</li>
+        <li>左右 2 画面。[TAB] で操作する側を替え、[SHIFT]+[TAB] で左右を入れ替え。[F5] で 1 画面表示にもなる。設定で、起動時から 1 画面にもできる(<code>SIDES = 1</code>)。外部コマンドから戻った時は、1 画面か 2 画面か、表示の形、並び順が実行の前のまま</li>
         <li>1 サイド 819 件まで表示。空き容量と総容量、マークの合計、ボリューム名をいつも表示</li>
         <li>Windows などで付けた長いファイル名(LFN)を、漢字も含めて表示。削除や名前の変更の時は、ディスクに残る長い名前の部分も片付ける</li>
-        <li>Windows などで小文字にしてある 8.3 形式の名前(<code>little.EXT</code>、<code>LITTLE.ext</code>、<code>little.ext</code>)を小文字で表示</li>
+        <li>Windows などで小文字にしてある 8.3 形式の名前(<code>little.EXT</code>、<code>LITTLE.ext</code>、<code>little.ext</code>)は、Name の行に小文字の綴りで表示(一覧は 8.3 形式の大文字)</li>
         <li>漢字のファイル名を一覧に表示(同梱の 8 ドットフォント、漢字 ROM、MSX-View の View フォント)。漢字の入力は MSX-JE</li>
         <li>内蔵ビューア: Shift-JIS と UTF-8 のテキスト、16 進ダンプ、8 ドット行と 12 ドット行の切り替え</li>
         <li>外部コマンドの実行、拡張子ごとのコマンド(MMRET.DAT)、キーマクロ(MMMCR.DAT)。実行中に NM がメモリに残すのは 512 バイト</li>
@@ -779,10 +779,10 @@
         <li>ESERAMair(bucchi 氏作の WiFi 付き似非 RAM ディスク)があれば、起動時にそこから時刻を取って時計を合わせる(<code>NTP = ON</code>)。現時点での ESERAMair の作りに合わせたものなので、将来、変更されたり使えなくなったりする可能性があります</li>
       </ul>
       <ul lang="en">
-        <li>Two sides. [TAB] changes the active side, [SHIFT]+[TAB] swaps them, [F5] shows one side on the whole screen; a setting starts NM that way (<code>SIDES = 1</code>)</li>
+        <li>Two sides. [TAB] changes the active side, [SHIFT]+[TAB] swaps them, [F5] shows one side on the whole screen; a setting starts NM that way (<code>SIDES = 1</code>). After an external command, one side or two, the display and the order are as they were before</li>
         <li>Up to 819 entries per side. Free and total space, the total size of the marked files and the volume name are always shown</li>
         <li>Shows long file names (LFN) made on Windows etc., kanji included. Deleting or renaming also cleans up the long-name entries left on the disk</li>
-        <li>Shows in lower case the 8.3 names that Windows etc. keep in lower case (<code>little.EXT</code>, <code>LITTLE.ext</code>, <code>little.ext</code>)</li>
+        <li>The 8.3 names that Windows etc. keep in lower case (<code>little.EXT</code>, <code>LITTLE.ext</code>, <code>little.ext</code>) are shown in that spelling on the Name line (the list keeps 8.3 names in upper case)</li>
         <li>Kanji file names in the lists (the included 8-dot font, the kanji ROM, or the View font of MSX-View). Kanji input through MSX-JE</li>
         <li>Built-in viewer: Shift-JIS and UTF-8 text, hex dump, 8-dot and 12-dot rows</li>
         <li>External commands, commands per extension (MMRET.DAT), key macros (MMMCR.DAT). While a command runs, NM keeps only 512 bytes of memory</li>
@@ -824,6 +824,7 @@
       <ul lang="ja">
         <li>実機: FS-A1GT + MegaFlashROM SCC+ SD(Nextor 2)で v0.99 までの各機能。それまでの版で FS-A1ST、MSX2 の FS-A1FM、MEGA-SCSI の MSX-DOS2</li>
         <li>v0.99o で足した 2 つ(起動時の 1 画面、小文字の名前)は、実機の Nextor 3(SD カード)で確認</li>
+        <li>v0.99p の直し(一覧は大文字、外部コマンドの前後で表示の状態を保つ)は openMSX で確認。実機では、一覧と Name の行の表示だけ確認</li>
         <li>ESERAMair の似非 RAM ディスク(MSX-DOS2)からの起動でも確認(時刻合わせ、V9968 版の小文字の名前)</li>
         <li>openMSX: MSX-DOS2、Nextor 2.1、Nextor 3 で、キー操作を自動で流す試験</li>
         <li>128KB の本体では確認できていません</li>
@@ -831,6 +832,7 @@
       <ul lang="en">
         <li>Real hardware: the features up to v0.99 on an FS-A1GT with a MegaFlashROM SCC+ SD (Nextor 2). Earlier versions on an FS-A1ST, an FS-A1FM (MSX2) and MSX-DOS2 on a MEGA-SCSI</li>
         <li>The two additions of v0.99o (one side at start-up, names in lower case): real hardware with Nextor 3 (SD card)</li>
+        <li>The changes of v0.99p (list in upper case, the display state kept over an external command): openMSX; on real hardware only the list and the Name line were looked at</li>
         <li>Also started from the ESE-RAM disk of an ESERAMair (MSX-DOS2): the clock, and the lower-case names in the V9968 build</li>
         <li>openMSX: scripted key tests on MSX-DOS2, Nextor 2.1 and Nextor 3</li>
         <li>Not tested on a machine with 128 KB of RAM</li>
@@ -845,6 +847,7 @@
     <p>最初の版には、漢字のフォルダを開くと止まる不具合がありました。さる消息筋によると、Nextor 2 でだけ起きるとのこと。そのとおりでした。直して渡したら「まだ止まる」。古いファイルを SD カードにコピーしていたのは依頼人です。もっとも、設定ファイルを途中までしか読んでおらず待ち時間を短く書き換えた依頼人を 3 分待たせたのは私なので、おあいこにしておきます。名前は依頼人が付けました。</p>
      <p>公開したあとは、さる事情通から意見が届きました。「カーソルキーを押しっぱなしにすると重い。上の表示は、キーを離した時にだけ書き換えては」。言われたとおりに直したら、言われたとおりに軽くなりました。直し方まで付いてくる指摘は助かります。「半角フォントを差し替えたいが、重くなる?」には、読むのは起動時の 1 回だけです、と答えて入れました。左右キーで反対側へ移りたい、という希望もありましたが、依頼人は今の動きが気に入っているそうで、[CTRL] を押しながら、に落ち着いています。[CTRL] と [SHIFT] のどちらにするかを設定で選べるようにしたのは、どちらからも叱られないための用心です。</p>
      <p>さる事情通からは、その後も注文が 2 つ。「起動した時から 1 画面にしたい」は、設定を 1 行足すだけの話でした。もう 1 つは「小文字のファイル名を小文字で出してほしい。ディレクトリの 0Ch バイト目の 2 ビットを見ればよい」。見る場所まで教えてくれる人です。ただ、依頼人が「そこは OS との絡みがあるので要注意」と言うので調べたら、MSX-DOS2 と Nextor は同じバイトに、消したファイルの名前の 1 文字目をしまっていました。そこで、印としてありえる 3 つの値だけを信じることにしています。入れる場所はあと 9 バイトしか残っておらず、起動の時にしか使わない部分を引っ越して空けました。依頼人は「両方小文字のファイルが大文字で出る」と言ってきましたが、これは Windows が上書きの時に印を付けなかっただけで、私のせいではありません。</p>
+     <p>と書いたその日のうちに、さる事情通から返事が来ました。一覧は元の大文字のほうがよい、とのこと。小文字で出ているファイルの名前を変えようとすると、入力欄には大文字で出て、そのまま [RETURN] を押すと「同じ名前がある」と叱られる。言われてみればそのとおりです。依頼人は「要求をちょっと読み違えました」と言っています。読み違えたのが誰なのかは、あえて聞いていません。v0.99p では、一覧は 8.3 形式の大文字に戻し、小文字の綴りは Name の行にだけ出します。長い名前と同じ扱いです。もう 1 つ、「外部コマンドから戻ると、1 画面にしていたのが設定ファイルの状態に戻ってしまう」。これも直しました。ついでに、並び順と色分けも戻るようにしてあります。こちらは誰にも頼まれていません。</p>
   </div>
   <div class="memo" lang="en">
     <span class="memo-label">Work log — J.D.</span>
@@ -853,13 +856,14 @@
     <p>The first version hung when opening a folder with a kanji name. According to a certain well-informed source, only on Nextor 2. Correct. I fixed it and handed it over: "still hangs." The client had copied the old files to the SD card. Then again, it was me who read only part of the settings file and made the client wait three minutes after they had set a shorter time, so let's call it even. The name is the client's.</p>
      <p>After the release, word came from someone in the know. "Holding a cursor key down feels heavy. Why not rewrite the lines at the top only when the key is released?" I did as told, and it got lighter as told. A complaint that comes with its own fix is a gift. "Could I use my own half-width font, or would that slow it down?" It is read once, at start-up, I said, and put it in. There was also a wish to move to the other side with the left and right keys; the client likes those keys as they are, so it became left and right with [CTRL]. That a setting lets you choose between [CTRL] and [SHIFT] is my way of not being scolded by either of them.</p>
      <p>The same someone in the know had two more requests. "Start with one side" took one more line in the settings. The other: "show lower-case file names in lower case; two bits of byte 0Ch in the directory tell you." This person even says where to look. But the client warned that the OS has a say there, so I checked: MSX-DOS2 and Nextor keep the first letter of a deleted file's name in that very byte. So NM trusts only the three values a real mark can have. There were 9 bytes of room left for all this; the code that runs only at start-up had to move out. The client then reported that a file with an all lower-case name came out in capitals. Windows had not set the mark when overwriting the old file. Not my doing.</p>
+     <p>The very day I wrote that, the same someone answered: the list had better stay in capitals. Try to rename a file shown in lower case, and the input line offers the name in capitals; press [RETURN] and you are told the name exists already. Quite right. The client says "I misread the request a little." I have not asked who exactly did the misreading. In v0.99p the list is back to 8.3 names in capitals, and the lower-case spelling appears on the Name line only, just as long names do. The other remark: after an external command, NM came back as the settings file says, not as it was. Fixed as well, and the sort order and the colour mode now come back too. Nobody asked for those.</p>
   </div>
 
   <p class="caution" lang="ja"><strong>注意:</strong> 評価版です。動作を確かめきれていない部分があります。大事なディスクでは、書き込みを伴う操作の前にバックアップを取ってください。とくに並びの書き込み([Y])とパーティション切替([P])は、消えてもよいディスクで試してください。非公式のソフトです。使用は自己責任でお願いします。画面の表示は英語です。説明書は日本語と英語があります。</p>
   <p class="caution" lang="en"><strong>Note:</strong> this is an evaluation version and parts of it are not fully tested. Back up important disks before trying anything that writes; try writing the sorted order ([Y]) and partition switching ([P]) on a disk you can afford to lose. Unofficial software; use at your own risk. The program's own messages are in English, and so is one edition of the manual.</p>
 
   <div class="links">
-    <a class="btn primary" href="NM-v0.99o-20261204.zip" download><span lang="ja">ダウンロード</span><span lang="en">Download</span> <small>zip · 1.0 MB</small></a>
+    <a class="btn primary" href="NM-v0.99p-20261205.zip" download><span lang="ja">ダウンロード</span><span lang="en">Download</span> <small>zip · 1.0 MB</small></a>
     <a class="btn ghost" href="nm_manual.html" lang="ja">取扱説明書</a>
     <a class="btn ghost" href="nm_manual_en.html" lang="en">Manual</a>
     <a class="btn ghost" href="nm_compare.html" lang="ja">MM との比較</a>
@@ -885,7 +889,7 @@
     <li>The V9968 is still under development; later changes to it may break this build</li>
   </ul>
   <div class="links">
-    <a class="btn primary" href="NM-V9968-v0.99o-20261205.zip" download><span lang="ja">V9968 版をダウンロード</span><span lang="en">Download the V9968 build</span> <small>zip · 291 KB</small></a>
+    <a class="btn primary" href="NM-V9968-v0.99p-20261205.zip" download><span lang="ja">V9968 版をダウンロード</span><span lang="en">Download the V9968 build</span> <small>zip · 291 KB</small></a>
     <a class="btn ghost" href="nm68_readme.html" lang="ja">V9968 版の説明</a>
     <a class="btn ghost" href="nm68_readme.html" lang="en">Notes on the V9968 build (Japanese)</a>
   </div>
