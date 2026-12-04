@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KIDair 取扱説明書</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=DotGothic16&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← ジョン・ドウ レポート</a></div>
+<div class="docwrap">
+<header class="dochead">
+  <div class="kicker">KIDair · 取扱説明書</div>
+  <h1>KIDair 取扱説明書</h1>
+  <p class="lead">v0.01 (技術デモ、2026-12-05)。MSX の日本語テキストエディタです (ESERAMair の Nextor カーネルの上で使います)。かな漢字変換を MSX の中ではなく、<strong>ネットの向こう (Google の日本語入力 API) に頼む</strong>ところが、このエディタの試みです。通信には ESERAMair の TCP/IP UNAPI を使います。</p>
+</header>
+<nav class="toc" aria-label="目次"><ul><li class="t2"><a href="#s1">1. 動作環境</a></li><li class="t2"><a href="#s2">2. ファイル</a></li><li class="t2"><a href="#s3">3. 起動と終了</a></li><li class="t2"><a href="#s4">4. 画面</a></li><li class="t2"><a href="#s5">5. キー操作</a></li><li class="t2"><a href="#s6">6. 日本語入力と変換</a></li><li class="t2"><a href="#s7">7. 設定 (KIDAIR.CFG)</a></li><li class="t2"><a href="#s8">8. KIDAIR68.COM (V9968 版)</a></li><li class="t2"><a href="#s9">9. 制限</a></li><li class="t2"><a href="#s10">10. 確認の状況</a></li><li class="t2"><a href="#s11">11. 使っているもの</a></li></ul></nav>
+<main class="docbody">
+<p>名前は、操作の手本にした KID.COM (MSX-DOS2 TOOLS) と、ESERAMair の air から取りました。</p>
+<p><strong>技術デモです。</strong> 実用のための作り込みや確認は十分ではありません。大事なファイルは、編集する前に写しを取ってください。変換に使う Google の API は公開された仕様のない窓口なので、予告なく使えなくなることがあります。</p>
+<h3 id="s1">1. 動作環境</h3>
+<div class="scroll"><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>本体</td><td>MSX2 以上、VRAM 128KB、漢字 ROM</td></tr><tr><td>メモリー</td><td>マッパー RAM。DOS の後に空きセグメントが 4 つ以上要ります (256KB の本体で確認)</td></tr><tr><td>OS</td><td>ESERAMair の Nextor カーネル (TCP/IP UNAPI を持つもの) で起動していること</td></tr><tr><td>ネット</td><td>ESERAMair が WiFi でネットにつながっていること</td></tr></tbody></table></div>
+<p>変換は、ESERAMair の Nextor カーネルの TCP/IP UNAPI を通して行います。<strong>ESERAMair を似非 RAM ディスクのカーネルで使っているときや、ほかの MSX-DOS2 / Nextor で起動したときは、変換できません。</strong> そのときは、日本語変換を含まない編集のみできます(変換をしようとすると「ネット (TCP/IP UNAPI) が無いので変換できません」と出ます)。</p>
+<p>KIDAIR68.COM (8 章) は、これに加えて V9968 が要ります。</p>
+<h3 id="s2">2. ファイル</h3>
+<p>全部を同じディレクトリに置いてください。</p>
+<div class="scroll"><table><thead><tr><th>ファイル</th><th>内容</th><th>無いとき</th></tr></thead><tbody><tr><td>KIDAIR.COM</td><td>エディタ (SCREEN 7、80 桁 25 行)</td><td>—</td></tr><tr><td>KIDAIR68.COM</td><td>V9968 の FIL モード版 (512×424、80 桁 34 行、8 章)</td><td>—</td></tr><tr><td>KIDUNI.DAT</td><td>UTF-16 → Shift-JIS の表。変換の答えと UTF-8 のファイルを読むのに使います</td><td>変換できません</td></tr><tr><td>KIDAIR.CFG</td><td>設定 (7 章)。同梱のものは例です</td><td>既定の色とタブ幅 8 で動きます</td></tr></tbody></table></div>
+<p>KIDUNI.DAT と KIDAIR.CFG は、プログラムと同じ所に無ければ、今のディレクトリから探します。</p>
+<h3 id="s3">3. 起動と終了</h3>
+<p>KIDAIR [/T] [ファイル名]</p>
+<ul><li>ファイル名を省くと、名前の無い新しい文書になります (保存するときに F2 の W で名前を付けます)。</li><li>無いファイル名を書くと、その名前の新しいファイルになります。</li><li><code>/T</code> を付けると、変換のたびに、かかった時間の内訳を最下行に出します (確かめ用)。</li><li>終わるときは F1 を押してから E (保存して終了) か Q (保存せずに終了)。</li></ul>
+<p>文書は 64KB まで (256KB の本体では、空きのセグメントの都合で 48KB まで)。保存は Shift-JIS です。UTF-8 のファイルは Shift-JIS にして読みます (Shift-JIS に無い字は <code>?</code> になります)。</p>
+<h3 id="s4">4. 画面</h3>
+<ul><li>80 桁で折り返して表示します。一番下の行に ファイル名・行・桁、右の端に 挿入 / 上書 と入力モードを出します。メッセージや 1 行の入力は、その行に一時的に出ます。</li><li>半角の字は本体のフォント、全角の字は漢字 ROM の 16×16 を縮めて出します。MSX-View の漢字 ROM (View フォント) があれば、その字を使います (FS-A1GT と FS-A1ST の内蔵も使えます)。</li></ul>
+<h3 id="s5">5. キー操作</h3>
+<p>KID.COM (MSX-DOS2 TOOLS) と同じ割り当てです。</p>
+<h4 id="h1">エディットモード</h4>
+<div class="scroll"><table><thead><tr><th>キー</th><th>動作</th></tr></thead><tbody><tr><td>↑ / CTRL+E、↓ / CTRL+X</td><td>1 行上 / 下</td></tr><tr><td>← / CTRL+S、→ / CTRL+D</td><td>1 字左 / 右</td></tr><tr><td>SHIFT+↑ / CTRL+W、SHIFT+↓ / CTRL+Z</td><td>カーソルはそのままで 1 行ロール</td></tr><tr><td>CTRL+C / CTRL+R</td><td>1 画面ロールアップ / ロールダウン</td></tr><tr><td>SHIFT+← / SHIFT+→ / CTRL+B</td><td>行の左端 / 右端 (CTRL+B は交互に)</td></tr><tr><td>HOME</td><td>行頭 (行頭でもう一度押すと文書の先頭)</td></tr><tr><td>CTRL+A / CTRL+F</td><td>1 ワード左 / 右</td></tr><tr><td>CTRL+O / CTRL+P</td><td>文書の先頭 / 最後の行</td></tr><tr><td>CTRL+Q</td><td>行・桁・ファイル名を出す</td></tr><tr><td>RETURN</td><td>改行</td></tr><tr><td>CTRL+N</td><td>カーソル行の上に 1 行入れる</td></tr><tr><td>BS / CTRL+H、DEL / CTRL+G</td><td>前の字 / カーソルの字を消す</td></tr><tr><td>INS / CTRL+J</td><td>挿入 / 上書きの切り替え</td></tr><tr><td>CTRL+T</td><td>1 ワード消す</td></tr><tr><td>CTRL+Y / CTRL+U / CTRL+K</td><td>行を消す / 行頭からカーソルの前まで / カーソルから行末まで</td></tr><tr><td>CTRL+L</td><td>CTRL+Y・U・K で消したものを入れる</td></tr><tr><td>CTRL+@</td><td>YANK バッファ (F5 の範囲) を入れる</td></tr><tr><td>CTRL+V</td><td>次の CTRL+字 をコントロールコードとして入れる</td></tr><tr><td>CTRL+^ / CTRL+¥</td><td>検索文字列を決めて前方 / 後方検索</td></tr><tr><td>CTRL+] / CTRL+[</td><td>今の検索文字列で前方 / 後方検索</td></tr><tr><td>CTRL+SPACE</td><td>日本語入力の入 / 切 (6 章)</td></tr></tbody></table></div>
+<h4 id="h2">コマンドモード</h4>
+<p>F1〜F5 で入ります。SELECT を押すたびに F1〜F4 のメニューを順に出します。ESC で取り消し。</p>
+<div class="scroll"><table><thead><tr><th>メニュー</th><th>項目</th></tr></thead><tbody><tr><td>F1</td><td>E 保存して終了、Q 保存せずに終了、S 保存、N 保存して別のファイル、A 保存せずに別のファイル、O 読み直し</td></tr><tr><td>F2</td><td>I カーソル行の前にファイルを入れる、W 名前を付けて書く、Y YANK バッファを書く、D ディレクトリの一覧</td></tr><tr><td>F3</td><td>G 行番号へ、T 先頭行へ、B 最終行へ</td></tr><tr><td>F4</td><td>F 前方検索、B 後方検索、A 全置換、R 1 つずつ置換、S 大文字・小文字を区別するか</td></tr><tr><td>F5</td><td>範囲の始めを決め、終わりの行で C 複写 / A 追加複写 / X 削除 (YANK バッファへ)</td></tr></tbody></table></div>
+<h3 id="s6">6. 日本語入力と変換</h3>
+<p>CTRL+SPACE で日本語入力が入ります。入っている間に入る字は、すべて全角です。入力のしかたは CAPS と「かな」キーのロックで決まり、最下行の右に出ます。</p>
+<div class="scroll"><table><thead><tr><th>CAPS</th><th>かな</th><th>入力モード</th></tr></thead><tbody><tr><td>切</td><td>切</td><td>ローマ字かな</td></tr><tr><td>入</td><td>切</td><td>ローマ字カナ</td></tr><tr><td>切</td><td>入</td><td>かな入力</td></tr><tr><td>入</td><td>入</td><td>カナ入力</td></tr></tbody></table></div>
+<ul><li>打った字は、未確定のかな (色付き) としてカーソルの所に入ります。RETURN で確定します (改行はしません)。BS は未確定の 1 字を消します。ほかのキーは、確定してから働きます。<code>- , . [ ]</code> は ー 、 。 「 」 になります。</li><li>ん は nn か n'。っ は子音を重ねます。</li><li><strong>変換</strong>: 未確定のかながあるときに SPACE。Google に問い合わせて、文節ごとに一番目の候補に置き換えます。
+<ul><li>もう一度 SPACE (か ↓ ↑) で、今の文節の候補の窓が出ます。1〜9 で選びます。</li><li>← → で文節を移り、SHIFT+← → で今の文節を縮める・伸ばす。</li><li>RETURN で確定、ESC か BS で未確定のかなに戻します。</li></ul></li><li>未確定・変換中の F1〜F5 は、パソコンの F6〜F10 と同じです: ひらがな、全角カタカナ、半角カタカナ、全角英数、半角英数(英数は続けて押すと 小文字・大文字・頭だけ大文字 が変わります)。</li><li>カナのモード (CAPS 入) の SPACE は、ネットを使わずに 全角カナ・全角かな・半角カナ を候補にします。</li></ul>
+<p>変換は、問い合わせから表示まで 0.4〜0.6 秒ほどでした (FS-A1ST + ESERAMair。Google の応答の速さで変わります)。</p>
+<h3 id="s7">7. 設定 (KIDAIR.CFG)</h3>
+<p>テキストファイルです。MSX の上でも書き換えられます。1 行に 1 つ <code>名前=値</code>、<code>;</code> から行の終わりは注釈です。</p>
+<div class="scroll"><table><thead><tr><th>名前</th><th>内容</th></tr></thead><tbody><tr><td><code>COLOR=</code></td><td>色の組。<code>BLACK</code> (黒ベース、既定)、<code>BLUE</code> (青ベース)、<code>CUSTOM</code> (下の 4 色から作る)</td></tr><tr><td><code>FG=</code> <code>BG=</code> <code>MARK=</code> <code>CONV=</code></td><td><code>CUSTOM</code> のときの色の番号 (0〜F): 文字、背景、未確定のかなと検索・範囲の背景、変換中の文節の背景</td></tr><tr><td><code>PALn=RGB</code></td><td>パレット n (0〜15) を R G B (各 0〜7) に。終わるときに元に戻します</td></tr><tr><td><code>TAB=</code></td><td>タブの幅 (1〜32、既定 8)</td></tr></tbody></table></div>
+<p>分からない行は飛ばして、最下行に行番号を出します。</p>
+<h3 id="s8">8. KIDAIR68.COM (V9968 版)</h3>
+<p>KIDAIR68 [/T] [ファイル名]</p>
+<p>V9968 の FIL モード (512×424 ノンインターレース) で、12×12 の字を 12 ドットの行に出します。文章は 34 行です。ほかの働きは KIDAIR.COM と同じです。V9968 が無いと「KIDair68 needs a V9968.」と出して終わります。</p>
+<ul><li>V9968 は、ポート 88h のカートリッジを先に探し、無ければ本体の VDP を見ます。</li><li>字: 内蔵の View フォント (FS-A1GT・FS-A1ST) か、スロットにある View フォントの ROM があれば、全角も半角 (6×12) もその字を使います。無ければ、全角は漢字 ROM の 16×16 を 12×12 に縮め、半角は本体のフォントを行の真ん中に置きます。ファイルから 12×12 のフォントを読み込んで VRAM に置く機能は、今後開発を継続する場合の検討アイテムです。</li><li>字の形は V9968 の VRAM に覚えておくので、メインのメモリーは KIDAIR.COM とほぼ同じです。</li></ul>
+<h3 id="s9">9. 制限</h3>
+<ul><li>文書は 64KB まで。</li><li>変換は 1 回に 120 字まで。</li><li>変換には ESERAMair の Nextor カーネルが要ります。ほかの TCP/IP UNAPI の実装では確かめていません。</li><li>Google の API の都合で、候補は 1 文節 24 個までです。</li><li>256KB の本体で、RAM ディスクなどでマッパーの空きが 3 つ以下になると、起動できません。</li><li>キーの割り当ては変えられません。</li><li>技術デモのためネット経由での変換のみ実装しています。今後も開発を継続する場合は MSX-JE での変換もサポートを検討します。</li></ul>
+<h3 id="s10">10. 確認の状況</h3>
+<p>開発はエミュレータ (openMSX) で行い、実機では次のものを確かめています。</p>
+<div class="scroll"><table><thead><tr><th>内容</th><th>状況</th></tr></thead><tbody><tr><td>KIDAIR.COM の編集、日本語入力、変換</td><td>実機の FS-A1ST + ESERAMair (Nextor カーネル) で確認</td></tr><tr><td>KIDAIR68.COM</td><td>実機の FS-A1ST + V9968 カートリッジで確認 (内蔵の View フォント)。本体に V9968 を載せた機械では確かめていません</td></tr><tr><td>KIDAIR.CFG</td><td>エミュレータで確認。実機では確かめていません</td></tr><tr><td>FS-A1ST (turbo R) 以外の本体 (128KB の本体、MSX2、MSX2+ など)</td><td>確かめていません</td></tr></tbody></table></div>
+<h3 id="s11">11. 使っているもの</h3>
+<ul><li>かな漢字変換: Google の日本語入力 API (<code>http://www.google.com/transliterate</code>、平文の HTTP)。読みのかなを送り、候補を受け取ります。送るのは変換する読みだけです。</li><li>操作は KID.COM (MSX-DOS2 TOOLS、アスキー) にならっています。KID.COM のプログラムは使っていません。</li><li>View フォントの読み方は「Let's use View font」(A to C 氏) の資料によります(<a href="http://www.yo.rim.or.jp/~anaka/AtoC/index32.htm">http://www.yo.rim.or.jp/~anaka/AtoC/index32.htm</a>)。</li><li>KIDUNI.DAT は、Python の cp932 の対応表から作ったものです。</li></ul>
+</main>
+</div>
+</body>
+</html>
