@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FDCACHE 説明書</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=DotGothic16&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar"><a href="index.html">← ジョン・ドウ レポート</a></div>
+<div class="docwrap">
+<header class="dochead">
+  <div class="kicker">FDCACHE · 説明書</div>
+  <h1>FDCACHE 説明書</h1>
+  <p class="lead">Nextor 用のフロッピーディスクキャッシュです。一度読んだセクタをメモリマッパーに覚えておき、同じところをもう一度読むときにディスクを動かさずに返します。</p>
+</header>
+<nav class="toc" aria-label="目次"><ul><li class="t2"><a href="#s1">1. 特徴</a></li><li class="t2"><a href="#s2">2. 動作環境</a></li><li class="t2"><a href="#s3">3. 使い方</a></li><li class="t2"><a href="#s4">4. 何をキャッシュするか</a></li><li class="t2"><a href="#s5">5. ディスクの入れ替え</a></li><li class="t2"><a href="#s6">6. こんなとき、DOS2CASH・LUNA とどう違うか</a></li><li class="t2"><a href="#s7">7. 制限と注意</a></li><li class="t2"><a href="#s8">8. 確かめた環境</a></li><li class="t2"><a href="#s9">9. しくみ</a></li><li class="t2"><a href="#s10">10. 履歴</a></li></ul></nav>
+<main class="docbody">
+<p>この説明書は版 0.15 のものです。</p>
+<h3 id="s1">1. 特徴</h3>
+<ul><li><strong>Nextor 2.1 と 3.0 で動きます。</strong> MSX-DOS2 用の DOS2CASH や LUNA は Nextor では使えません。</li><li><strong>TPA を減らしません。</strong> 常駐部はメモリマッパーに置きます。</li><li><strong>設定なしで安全側に動きます。</strong> ディスクの入れ替えは自動で検出します。入れ替えの前に手でキャッシュを空にする必要はありません。
+<ul><li>MSX turbo R(FS-A1ST、FS-A1GT)の内蔵ドライブでは、ドライブが出す入れ替えの信号(ハード)で検出します。</li><li>それ以外の機種では、ブートセクタ(セクタ 0)の内容をもとに判断します。この場合、ボリューム ID(ボリュームシリアル番号)のないディスク(おもに MSX-DOS1 でフォーマットしたディスク)は、いつも「入れ替えられた」と判断します。</li><li>ボリュームラベルは、ボリューム ID とは別の項目です。ボリュームラベルは調べません。</li></ul></li><li><strong>書き込みを溜めません。</strong> 書き込みは必ずその場でディスクに書きます。いつ電源を切っても、FDCACHE が原因でデータを失うことはありません。</li><li>対象はフロッピーディスクだけです。ハードディスク、SD カード、RAM ディスクには働きません。</li></ul>
+<h3 id="s2">2. 動作環境</h3>
+<ul><li>Nextor 2.1 または 3.0 が動いている MSX(MSX-DOS2 では動きません)</li><li>メモリマッパーの空き 32KB 以上(常駐部 16KB と、キャッシュ 16KB 以上)。大きさを省略して常駐させるときは 64KB 以上</li><li>MSX-DOS 用のディスクドライバで動くフロッピードライブ(本体内蔵のドライブなど)</li></ul>
+<h3 id="s3">3. 使い方</h3>
+<div class="scroll"><table><thead><tr><th>コマンド</th><th>働き</th></tr></thead><tbody><tr><td><code>FDCACHE</code></td><td>常駐します。キャッシュの大きさは、マッパーの空きに合わせて自動で決めます(最大 128KB)。</td></tr><tr><td><code>FDCACHE 256</code></td><td>キャッシュの大きさを KB で指定して常駐します(16〜1024、16KB 単位)。</td></tr><tr><td><code>FDCACHE /S</code></td><td>状態を表示します。</td></tr><tr><td><code>FDCACHE /F</code></td><td>キャッシュを空にします。</td></tr><tr><td><code>FDCACHE /R</code></td><td>常駐を解除して、メモリを返します。</td></tr></tbody></table></div>
+<ul><li>大きさを省略したときは、マッパーの空きから常駐部(16KB)と、ほかのソフトのために残す分(2 セグメント、32KB)を引いた残りを、128KB を上限としてキャッシュに使います。
+<ul><li>空きが 176KB 以上なら、キャッシュは 128KB です。</li><li>空きがそれより少なければ、キャッシュは「空き − 48KB」です(空き 112KB なら 64KB)。</li><li>空きが 64KB に足りなければ、常駐しません(<code>No free segment.</code>)。</li></ul></li><li>大きさを指定したときは、ほかのソフトの分は残しません。常駐部を除いた空きを、指定した大きさまで使います。空きが足りなければ、取れた分だけになります。</li><li>実際の大きさは、常駐したときの <code>Installed. Cache: nnnKB</code> と、<code>/S</code> の表示で分かります。</li><li>メモリはプライマリマッパー(本体が TPA に使っているマッパー)から取ります。</li><li>AUTOEXEC.BAT(Nextor 3 の COMMAND3 では AUTOEXEC.BTM)に書いておけば、起動のたびに常駐します。</li></ul>
+<h4 id="s3.1">3.1 <code>/S</code> の表示</h4>
+<div class="scroll"><pre>FDCACHE 0.15 - floppy disk cache for Nextor
+Cache:              128KB
+Drive:              slot 8Bh, unit 0
+                    MSX-DOS 2 format, volume ID 1038-0346
+                    disk changes reported by the drive
+Read from cache:    36
+Read from disk:     94
+Written:            1440
+Emptied:            22
+Checks skipped:     126
+Boot sector reused: 3</pre></div>
+<div class="scroll"><table><thead><tr><th>行</th><th>意味</th></tr></thead><tbody><tr><td>Cache</td><td>キャッシュの大きさ</td></tr><tr><td>Drive</td><td>キャッシュしているドライブ(ドライバのスロットと、その中での番号)。2 台まで。一度アクセスすると現れます。</td></tr><tr><td>MSX-DOS 2 format, volume ID …</td><td>そのドライブで最後に見たディスクにボリューム ID がある。<code>MSX-DOS 1 or PC format, no volume ID</code> は ID がない。<code>(disk not read yet)</code> はまだ調べていない。</td></tr><tr><td>disk changes reported by the drive</td><td>入れ替えをハードで検出できるドライブ(5.1 節)。<code>disk changes found by reading the disk</code> は、ハードで検出できないので、ディスクを読んだ内容で調べている(5.2 節)。</td></tr><tr><td>Read from cache</td><td>キャッシュから返したセクタ数。これが増えていれば効いています。</td></tr><tr><td>Read from disk</td><td>ディスクから読んだセクタ数</td></tr><tr><td>Written</td><td>書き込んだセクタ数</td></tr><tr><td>Emptied</td><td>入れ替えなどで、ドライブのキャッシュを捨てた回数(<code>/F</code> は数えません)</td></tr><tr><td>Checks skipped</td><td>入れ替えの確認を、ドライバを呼ばずに済ませた回数(6.6 節)</td></tr><tr><td>Boot sector reused</td><td>セクタ 0 の読み直しを、覚えている内容で済ませた回数(6.7 節)。Read from cache にも数えます。</td></tr></tbody></table></div>
+<h4 id="s3.2">3.2 メッセージ</h4>
+<div class="scroll"><table><thead><tr><th>メッセージ</th><th>意味</th></tr></thead><tbody><tr><td><code>Installed. Cache: nnnKB</code></td><td>常駐しました。</td></tr><tr><td><code>Already installed.</code></td><td>すでに常駐しています。大きさを変えるには、いちど <code>/R</code> で解除します。</td></tr><tr><td><code>Not installed.</code></td><td>常駐していません。</td></tr><tr><td><code>Removed.</code></td><td>解除しました。</td></tr><tr><td><code>Cache emptied.</code></td><td>キャッシュを空にしました。</td></tr><tr><td><code>Nextor 2.1 or 3.0 is required.</code></td><td>Nextor ではありません(MSX-DOS2 など)。</td></tr><tr><td><code>No mapper support routines.</code></td><td>メモリマッパーが使えません。</td></tr><tr><td><code>No free segment.</code></td><td>マッパーの空きが足りません。</td></tr><tr><td><code>jp GO_DRV not found (or more than one).</code></td><td>Nextor の中の、割り込む場所が見つかりません。対応していない版の Nextor か、同じ場所を使う別の常駐ソフトが入っています。</td></tr></tbody></table></div>
+<h3 id="s4">4. 何をキャッシュするか</h3>
+<ul><li>対象は、フロッピーディスクのセクタ 1〜2047 です(720KB のディスクなら全体)。</li><li>読み出しは、頼まれたセクタが全部キャッシュにあるときだけキャッシュから返します。1 つでも欠けていれば、全部をディスクから読みます。</li><li>書き込みは必ずディスクに書き、うまく書けたらキャッシュも同じ内容にします。</li><li>いっぱいになったら、古いものから捨てます。ただし FAT とルートディレクトリ(セクタ 1〜31)は、ほかに捨てられるものがある限り残します。</li><li>セクタ 0(ブートセクタ)は、入れ替えの判定に使うので、原則としてディスクから読みます。例外は、入れ替えをハードで検出できるドライブが、直前(0.5 秒以内)に「入れ替えていない」と答えたときです。そのときに限り、覚えている内容を返します(6.7 節)。</li></ul>
+<h3 id="s5">5. ディスクの入れ替え</h3>
+<p>FDCACHE は、自分からはディスクを読みません。Nextor がドライバに問い合わせた結果と、Nextor が読んだセクタ 0 を見て、入れ替えを判断します。ドライブには 2 つのタイプがあり、どちらかは FDCACHE が自動で見分けます(<code>/S</code> で分かります)。</p>
+<h4 id="s5.1">5.1 ディスクの入れ替えをハードで検出できるドライブ</h4>
+<p>MSX turbo R の内蔵ドライブがこのタイプです(FS-A1ST で確かめました)。</p>
+<ul><li>入れ替えると、次のアクセスのときにそのドライブのキャッシュを全部捨てます。</li><li>ボリューム ID のないディスク(MSX-DOS1 でフォーマットしたもの、市販ソフトのディスクなど)でも、同じように使えます。</li></ul>
+<h4 id="s5.2">5.2 ディスクの入れ替えをハードで検出できないドライブ</h4>
+<p>入れ替えを知らせる信号を持たないドライブです(FS-A1WSX の内蔵ドライブがこのタイプでした)。</p>
+<p>このタイプのドライバは、最後にディスクを実際に読み書きしてから短い時間(FS-A1WSX の実測で約 1 秒)のあいだだけ「入れ替えていない」と答え、それを過ぎると「入れ替えたかどうか分からない」と答えます。キャッシュから返した読み出しはディスクを動かさないので、この時間には数えられません。</p>
+<p>「分からない」と答えたとき、FDCACHE は次のように調べます。</p>
+<ol><li>Nextor がセクタ 0 を読み直すので、その内容が前と違えば、キャッシュを捨てます。</li><li>セクタ 0 の内容が同じでも、ボリューム ID のないディスクなら、別のディスクかもしれないのでキャッシュを捨てます。</li><li>ボリューム ID があって同じでも、ディスクコピーされたものかもしれません。そこで FAT とルートディレクトリを含むディスクの先頭部分(セクタ 1〜63)は、もう一度ディスクから読まれるまでキャッシュから返さず、読まれた内容が前と違えばキャッシュを捨てます。</li></ol>
+<p>このため、このタイプのドライブでは次のようになります。</p>
+<ul><li>最後のディスクアクセスから約 1 秒以上たってから DIR を実行すると、毎回ディスクから FAT とディレクトリを読み直します。</li><li>ボリューム ID のないディスクは、約 1 秒以上あけるたびにキャッシュが捨てられるので、ほとんどキャッシュが効きません。</li></ul>
+<p>キャッシュが有効に働くのは、次の 2 つの場合です。</p>
+<ul><li><strong>約 1 秒以内に続けてアクセスしたとき。</strong> ドライバが「入れ替えていない」と答えているあいだは、FAT もディレクトリもファイルの中身も、キャッシュから返します。</li><li><strong>同じディスクだと判断できたときの、ファイルの中身(セクタ 64 以降)。</strong> 上の 1 と 2 を通ったとき、つまりセクタ 0 が前と同じで、ボリューム ID があるときだけです。時間があいていても、キャッシュから返します。</li></ul>
+<p>時間があくと FAT とディレクトリは読み直すのに、ファイルの中身は読み直さないのは、次の理由からです。</p>
+<ul><li>ファイルの中身まで全部読み直すと、このタイプのドライブではキャッシュの意味がなくなります。</li><li>セクタ 0 とボリューム ID が同じなのに別のディスク、というのはディスクコピーで作ったものだけです。コピーのあとでどちらかにファイルを足したり消したり書き換えたりしていれば、FAT かディレクトリのどこかが違います。そこを読み直して比べ、違っていた時点でファイルの中身も含めて全部捨てます。</li><li>FAT もディレクトリもまったく同じで、ファイルの中身だけが違うディスクは見分けられません(6.5 節)。</li></ul>
+<p>ディスクにボリューム ID があるかどうかは、<code>FDCACHE /S</code> で分かります(3.1 節)。</p>
+<h3 id="s6">6. こんなとき、DOS2CASH・LUNA とどう違うか</h3>
+<p>MSX-DOS2 用の DOS2CASH(Ver.1.23、TSUYOSHI 氏)と LUNA(Ver.2.80、ROCKET-MACHINE 氏)は、機能の多いディスクキャッシュです。FDCACHE は、そのうち「Nextor でフロッピーを安全に速くする」部分だけを作り直したものです。</p>
+<p>2 つのソフトについての記述は、それぞれの説明書と、独自の調査によって得た結果によります。版や環境の違いによっては、記述と異なる可能性があります。</p>
+<h4 id="s6.1">6.1 Nextor で使いたい</h4>
+<div class="scroll"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>FDCACHE</td><td>使えます(2.1 と 3.0)。</td></tr><tr><td>DOS2CASH</td><td>使えません。調べた限りでは、Nextor 3 では「物理入出力ルーチンがありません」と出て常駐しないはずです。Nextor 2 では別の場所を書き換えてしまうので、試すのも危険です(どちらも実行しては確かめていません)。</td></tr><tr><td>LUNA</td><td>使えない見込みです。DOS2CASH と同じ、MSX-DOS2 の内部に合わせた割り込み方をしています。</td></tr></tbody></table></div>
+<p>FDCACHE のほうは、逆に MSX-DOS2 では動きません。</p>
+<h4 id="s6.2">6.2 turbo R の内蔵ドライブで、ディスクを入れ替えながら使う</h4>
+<div class="scroll"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>FDCACHE</td><td>何もしなくても、入れ替えを検出します。</td></tr><tr><td>DOS2CASH</td><td>そのままでは検出しません。入れ替える前にキーでキャッシュを空にするか、<code>/A</code> を付けて常駐させます。</td></tr><tr><td>LUNA</td><td>何もしなくても検出します。</td></tr></tbody></table></div>
+<h4 id="s6.3">6.3 ディスクの入れ替えをハードで検出できないドライブ(MSX2 / MSX2+ の内蔵など)で使う</h4>
+<div class="scroll"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>FDCACHE</td><td>自動です。最後のディスクアクセスから約 1 秒以上たつたびに、FAT とディレクトリをディスクから読み直して確かめるので、DIR などはあまり速くなりません(5.2 節)。</td></tr><tr><td>DOS2CASH</td><td><code>/B</code> を付けると、ブートセクタの ID が変わったときに空にします。付けなければ、入れ替えのたびにキー操作が必要です。</td></tr><tr><td>LUNA</td><td>一定の間隔でボリューム ID を調べて、変わっていれば空にします。間隔は変えられます。</td></tr></tbody></table></div>
+<p>ボリューム ID の付いたディスクだけを使うなら、このタイプのドライブでは DOS2CASH や LUNA のほうが速く動きます。FDCACHE は、同じ ID のディスクでも別物かもしれないと疑って読み直すためです(6.5 節)。</p>
+<h4 id="s6.4">6.4 MSX-DOS1 でフォーマットしたディスクや、市販ソフトのディスクを使う</h4>
+<p>ボリューム ID のないディスクです。</p>
+<div class="scroll"><table><thead><tr><th></th><th>turbo R の内蔵ドライブ</th><th>ディスクの入れ替えをハードで検出できないドライブ</th></tr></thead><tbody><tr><td>FDCACHE</td><td>普通に効きます。入れ替えも検出します。</td><td>入れ替えを見逃しません。ただしディスクキャッシュはほとんど効きません。</td></tr><tr><td>DOS2CASH</td><td><code>/A</code> を付ければ、自動で空にするとされています。</td><td>検出できません。入れ替えのたびに、キーで空にします。</td></tr><tr><td>LUNA</td><td>検出します。</td><td>検出できません。入れ替えのたびに、キーで空にします。</td></tr></tbody></table></div>
+<p>DOS2CASH と LUNA では、空にするのを忘れると、前のディスクの内容が読まれます。そのまま書き込めばディスクを壊します。FDCACHE では、忘れようがありません。</p>
+<h4 id="s6.5">6.5 ディスクコピーで作った複製と、元のディスクを入れ替える</h4>
+<p>ディスクコピーで作ったディスクは、ブートセクタもボリューム ID も元と同じです。</p>
+<div class="scroll"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>FDCACHE</td><td>turbo R の内蔵ドライブでは検出します。ディスクの入れ替えをハードで検出できないドライブでも、FAT かルートディレクトリが違えば検出します(複製のほうでファイルを足したり消したりしていれば違います)。</td></tr><tr><td>DOS2CASH</td><td>ブートセクタの ID で調べる方法(<code>/B</code>)では検出できないと、説明書に書かれています。</td></tr><tr><td>LUNA</td><td>turbo R などの、ディスクの入れ替えをハードで検出できるドライブでは検出します。ボリューム ID で調べるドライブでは、検出できない見込みです。</td></tr></tbody></table></div>
+<p>FDCACHE でも見分けられない場合が 1 つあります。ディスクの入れ替えをハードで検出できないドライブで、FAT もルートディレクトリも同じで、ファイルの中身だけが違う複製です(たとえば、サブディレクトリの中のファイルを同じ長さのまま書き換えたもの)。その場合は、入れ替える前に <code>FDCACHE /F</code> を実行してください。</p>
+<h4 id="s6.6">6.6 ファイルの多いディスクで、DIR やファイル操作をくり返す</h4>
+<p>Nextor は、ファイルを 1 つ調べるたびに「入れ替えていないか」をドライバに問い合わせます。turbo R では 1 回に 4/60 秒ほどかかり、ファイルの多いディスクでは DIR 1 回で 20 回を超えます。</p>
+<div class="scroll"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>FDCACHE</td><td>ディスクの入れ替えをハードで検出できるドライブでは、「入れ替えていない」という答えを 0.5 秒のあいだ使い回して、問い合わせを省きます。ディスクの入れ替えをハードで検出できないドライブでは省きません。</td></tr><tr><td>DOS2CASH</td><td>この種の省略についての記述は見当たりません。</td></tr><tr><td>LUNA</td><td>同じく見当たりません。</td></tr></tbody></table></div>
+<p>Nextor が持っているセクタのバッファは、標準では 5 個だけです。DIR 1 回に必要な FAT とディレクトリが 6 セクタを超えるディスクでは、キャッシュなしだと DIR のたびにディスクを読み直します。3 つのソフトのどれでも、これはなくなります。</p>
+<h4 id="s6.7">6.7 ディスクをイメージファイルに吸い出す、セクタを直接読むツールを使う</h4>
+<p>FDSAVE のような、DOS の機能(<code>_RDABS</code>)でセクタを直接読むツールの場合です。Nextor は、この読み出しを 1 回するたびに、次のアクセスでセクタ 0 を読み直します。入れ替えていないと分かっていても読み直すので、少しずつ読むツールでは、そのたびにヘッドがトラック 0 まで戻って、また目的の位置へ行きます。FDSAVE は 32 セクタずつ読むので、ディスク 1 枚で 44 往復します。</p>
+<div class="scroll"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>FDCACHE</td><td>入れ替えをハードで検出できるドライブでは、セクタ 0 の読み直しを覚えている内容で済ませるので、往復がなくなります。検出できないドライブでは変わりません。</td></tr><tr><td>DOS2CASH</td><td>MSX-DOS2 で同じ読み直しが起こるかどうかは、確かめていません。</td></tr><tr><td>LUNA</td><td>同上です。</td></tr></tbody></table></div>
+<p>読み出すセクタそのものは、初めて読む分はどれもディスクから読みます。速くなるのは、ヘッドの往復がなくなる分です。</p>
+<h4 id="s6.8">6.8 大きなファイルを読んだあとで、DIR を実行する</h4>
+<p>キャッシュより大きなファイルを読むと、古いセクタから捨てられていきます。</p>
+<div class="scroll"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>FDCACHE</td><td>FAT とルートディレクトリは残すので、DIR はディスクを読みません。</td></tr><tr><td>DOS2CASH</td><td><code>/D</code> を付ければ同じです。<code>/P</code> で、PATH に書いたディレクトリも残せます。</td></tr><tr><td>LUNA</td><td>はじめから FAT とディレクトリを残します。残す範囲はドライブごとに変えられます。</td></tr></tbody></table></div>
+<p>FDCACHE で残るのは、ルートディレクトリまでです。サブディレクトリは、ほかのセクタと同じ扱いです。</p>
+<h4 id="s6.9">6.9 1 台のドライブを A: と B: として使って、ディスクからディスクへコピーする</h4>
+<div class="scroll"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>FDCACHE</td><td>使えます。ただし、入れ替えの手間は減りません(下の説明)。</td></tr><tr><td>DOS2CASH</td><td>対応しています。キャッシュにある分は、入れ替えを求められずに済むとされています。</td></tr><tr><td>LUNA</td><td>説明書に記述はありません。</td></tr></tbody></table></div>
+<p>実際のドライブは 1 台なので、A: と B: を切り替えるたびにディスクの入れ替えが起こります。FDCACHE は A: と B: を別々のドライブとして覚えますが、次のように動きます。</p>
+<ul><li>「ドライブ A: のディスクを入れてください」「ドライブ B: の…」の表示は、キャッシュなしのときと同じ回数だけ出ます。A: の内容がキャッシュにあっても、A: のディスクを入れ直さずに済むことはありません。ドライブを切り替えたあとは Nextor が入れ替えの確認(セクタ 0 の読み直し)をし、FDCACHE はそれを省かないためです。</li><li>ドライブを切り替えたあとの扱いは、ハードで検出できないドライブ(5.2 節)と同じです。入れ直したディスクが前と同じだと判断できれば(ボリューム ID のあるディスク)、ファイルの中身はキャッシュから返します。ボリューム ID のないディスクでは、切り替えるたびにキャッシュを捨てます。</li><li>この使い方をしたドライブでは、問い合わせの省略(6.6 節)は働きません。</li></ul>
+<p>「キャッシュにある分は入れ替えずに済ませる」という動きは、入れ替えの見逃しと引き換えになるので、FDCACHE では行っていません。</p>
+<h4 id="s6.10">6.10 使うメモリを小さくしたい、ほかのソフトにマッパーを残したい</h4>
+<div class="scroll"><table><thead><tr><th></th><th>最小の構成</th><th>ほかのソフトへの配慮</th></tr></thead><tbody><tr><td>FDCACHE</td><td>32KB(常駐部 16KB とキャッシュ 16KB)。TPA は減りません。</td><td>大きさを省略すると、2 セグメント残します。プライマリマッパーしか使いません。</td></tr><tr><td>DOS2CASH</td><td>48KB(ハードディスクも使うなら 80KB)</td><td>MSX-View 用に空きを残す指定、プライマリから取るかどうかの指定があります。</td></tr><tr><td>LUNA</td><td>80KB(うち 64KB は LUNA 自身)</td><td>残す量の指定、プライマリ以外から取る指定があります。</td></tr></tbody></table></div>
+<p>MSX-View や MGSDRV のように、プライマリマッパーの空きが必要なソフトと一緒に使うときは、FDCACHE の大きさを小さめに指定してください。プライマリ以外のマッパーにキャッシュを置くことは、FDCACHE ではできません。</p>
+<h4 id="s6.11">6.11 ハードディスクや RAM ディスクも速くしたい</h4>
+<div class="scroll"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>FDCACHE</td><td>できません。フロッピーだけです。</td></tr><tr><td>DOS2CASH</td><td>フロッピーとハードディスクを 8 台ずつ。ドライブごとに大きさを決められます。</td></tr><tr><td>LUNA</td><td>フロッピー、ハードディスクなど A:〜H:。FAT とディレクトリだけをキャッシュする指定もあります。</td></tr></tbody></table></div>
+<p>Nextor で使う SD カードやハードディスクは、もともとフロッピーよりずっと速いので、FDCACHE では対象にしていません。</p>
+<h4 id="s6.12">6.12 turbo R で、ディスクの読み書きそのものを速くしたい</h4>
+<div class="scroll"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>FDCACHE</td><td>ドライバの動きには手を付けません。キャッシュから返すときは CPU を切り替えないので、R800 のままの速さで返ります。ディスクを実際に読み書きするときは、Nextor の決めたとおりです。</td></tr><tr><td>DOS2CASH</td><td>R800 のままディスクを読み書きする指定、ヘッドの移動を速くする指定があります(説明書に、ディスクを壊すおそれがあるとの注意があります)。</td></tr><tr><td>LUNA</td><td>R800 のまま読み書きするドライブの指定、内蔵ドライブのシークを速くする指定があります(フロッピーへの書き込みではエラーが出やすいとの注意があります)。</td></tr></tbody></table></div>
+<h4 id="s6.13">6.13 リセットしても、キャッシュの中身を残したい</h4>
+<div class="scroll"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>FDCACHE</td><td>できません。リセットすると常駐も解除されます。</td></tr><tr><td>DOS2CASH</td><td><code>/U</code> で、リセットの前の状態に戻せます。</td></tr><tr><td>LUNA</td><td>説明書に記述はありません。</td></tr></tbody></table></div>
+<h4 id="s6.14">6.14 自分の操作で、キャッシュを空にしたい</h4>
+<div class="scroll"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>FDCACHE</td><td><code>FDCACHE /F</code> を実行します。ほかのソフトの実行中にはできません。</td></tr><tr><td>DOS2CASH</td><td>決めておいたキーを押しながらアクセスすると、どのドライブを空にするか選べます。</td></tr><tr><td>LUNA</td><td>CTRL + GRPH(または実行キー)を押しながらアクセスすると、空になります。</td></tr></tbody></table></div>
+<p>FDCACHE では入れ替えを自動で検出するので、空にする必要があるのは 7 章に挙げた場合だけです。</p>
+<h4 id="s6.15">6.15 動いている様子を知りたい</h4>
+<div class="scroll"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>FDCACHE</td><td><code>/S</code> で、どれだけキャッシュから返したかなどの数を表示します。ランプや音はありません。</td></tr><tr><td>DOS2CASH</td><td>CAPS ランプなどで動作を表示します。入れ替えのときにビープ音や PCM を鳴らせます。<code>/S</code> で割り当てを表示します。</td></tr><tr><td>LUNA</td><td>ランプで動作を表示します。空にしたときに PCM やビープ音を鳴らせます。設定を実行ファイルに書き込んで、既定値にできます。</td></tr></tbody></table></div>
+<h4 id="s6.16">6.16 電源を切るとき</h4>
+<p>FDCACHE は、書き込みをその場でディスクに書きます。キャッシュの中にしかないデータはないので、アクセスランプが消えていれば、いつ電源を切っても構いません。DOS2CASH と LUNA の説明書にも、書き込みを溜めておくという記述はありません。</p>
+<h4 id="s6.17">6.17 まとめ</h4>
+<div class="scroll"><table><thead><tr><th>こうしたい</th><th>向いているもの</th></tr></thead><tbody><tr><td>Nextor で使う</td><td>FDCACHE(ほかは使えません)</td></tr><tr><td>設定やキー操作なしで、入れ替えを気にせず使う</td><td>FDCACHE</td></tr><tr><td>ボリューム ID のないディスクを、入れ替えながら使う</td><td>FDCACHE</td></tr><tr><td>MSX2 / MSX2+ の内蔵ドライブで、できるだけ速くする</td><td>DOS2CASH、LUNA(MSX-DOS2 で)</td></tr><tr><td>ハードディスクもキャッシュする</td><td>DOS2CASH、LUNA(MSX-DOS2 で)</td></tr><tr><td>turbo R で、読み書きそのものを速くする</td><td>DOS2CASH、LUNA(MSX-DOS2 で)</td></tr></tbody></table></div>
+<h3 id="s7">7. 制限と注意</h3>
+<h4 id="s7.1">7.1 セクタを直接書き込むソフトを使ったあとは、<code>FDCACHE /F</code></h4>
+<p>FDCACHE が見ているのは、Nextor を通る読み書きです。次のものは Nextor を通らないので、FDCACHE には見えません。</p>
+<ul><li>BASIC の DSKO$ 命令と、それを使ったプログラム</li><li>BIOS の PHYDIO を直接呼ぶセクタエディタなど</li><li>ドライバを直接呼ぶ、高速ディスクコピーや独自のフォーマッタなど</li></ul>
+<p>こうしたソフトでディスクに<strong>書き込んだ</strong>あとは、<code>FDCACHE /F</code> を実行してください。そのままにすると、書き換える前の内容が読まれることがあり、そこへ書き込むとディスクを壊します。読むだけのソフトなら、何もしなくて構いません。</p>
+<p>turbo R の内蔵ドライブなら、ディスクをいちど抜いて入れ直すだけでも同じ効果があります。心配なときは、そうしたソフトを使う前に <code>FDCACHE /R</code> で外してください。</p>
+<p>普通のファイル操作、Nextor の FORMAT コマンド、DOS の機能でセクタを読み書きするソフトは、すべて FDCACHE を通るので問題ありません。</p>
+<p>DOS2CASH と LUNA にも、同じ制限があります。</p>
+<h4 id="s7.2">7.2 そのほか</h4>
+<ul><li><strong>2 台まで。</strong> 先にアクセスした 2 つのドライブ(1 台を A: と B: として使うときは、その 2 つ)がキャッシュされます。3 つ目からはキャッシュされません。</li><li><strong>2 ドライブに改造した turbo R は確かめていません。</strong> エミュレータでこの構成を作ると、キャッシュなしでも B: の入れ替えを見逃し、FDCACHE を入れると前のディスクの内容を返しました。実機で同じことが起きるかどうかは分かりません。</li><li><strong>ドライバが「入れ替えていない」と誤って答える場合は防げません。</strong> そのときは、キャッシュがなくても Nextor 自身が同じ間違いをします。</li><li><strong>見分けられない複製</strong>(6.5 節)。</li><li><strong>メモリはプライマリマッパーからだけ取ります。</strong></li><li><strong>同じ場所に割り込むほかの常駐ソフトとは、一緒に使えません。</strong></li></ul>
+<h3 id="s8">8. 確かめた環境</h3>
+<div class="scroll"><table><thead><tr><th>環境</th><th>内容</th></tr></thead><tbody><tr><td>FS-A1ST(実機)、Nextor 3.0</td><td>常駐と解除、キャッシュからの読み出し、書き込みと読み戻し、ディスクの入れ替え(ボリューム ID あり・なし)、大きなファイルのあとの DIR、問い合わせの省略。Z80 モードでは、入れ替えの試験までを確かめました。</td></tr><tr><td>FS-A1WSX(実機、マッパー 256KB)、Nextor 3.0</td><td>上と同じ項目と、ディスクコピーで作った複製(ファイルを 1 つ足したもの)の入れ替え</td></tr><tr><td>openMSX、Nextor 3.0 と 2.1.0</td><td>上の項目の自動試験。1 台を A: / B: として使うコピー、2 ドライブ(FS-A1WX を 2 台にした構成)</td></tr></tbody></table></div>
+<p>版 0.14 で足したセクタ 0 の読み直しの省略は、エミュレータ(FS-A1ST)のほか、実機(FS-A1ST と MEGA-SCSI、Nextor 3)で、FDSAVE のヘッドの往復がなくなることを確かめました。この省略をしたあとのディスクの入れ替えは、試験していません。</p>
+<p>版 0.15 で直した、リセットしたあとの常駐の判定は、エミュレータ(Nextor 3.0 と 2.1.0)と実機で確かめました。</p>
+<p>確かめていないもの: 外付けのフロッピードライブ、時計 IC のない機械、Nextor 2.1.0 の実機、実際にどれだけ速くなるかの測定。</p>
+<h3 id="s9">9. しくみ</h3>
+<ul><li>Nextor は、中核の部分をメモリマッパーの 1 セグメントに置いて動かしていて、ディスクドライバを呼ぶところは 1 か所だけです。FDCACHE はその 1 か所を書き換えて、ドライバの前と後に自分の処理をはさみます。</li><li>はさむための短いコードは、そのセグメントの終わりの空いているところ(3F00h から)に置きます。本体は、別に取ったセグメントに置きます。TPA もページ 3 も使いません。</li><li>対象にするのは、MSX-DOS 用のドライバのうち、メディア ID が F8h〜FBh で呼ばれたドライブです。RAM ディスクなどはこれで外れます。</li><li>常駐するときは、Nextor の中核の部分から「ディスクドライバを呼び出す命令」を探します。対応している Nextor 2.1 と 3.0 では、この命令は 1 つだけです。1 つだけ見つかったときに限り、そこを書き換えて常駐します。</li><li>1 つも見つからないときや、2 つ以上見つかったときは、中身の分からない版の Nextor か、ほかのソフトがすでに同じところを書き換えていると考えられます。その場合は Nextor には一切手を付けず、<code>jp GO_DRV not found (or more than one).</code> と表示して終わります。間違った場所を書き換えて暴走させないための確認です。</li></ul>
+<h3 id="s10">10. 履歴</h3>
+<div class="scroll"><table><thead><tr><th>版</th><th>内容</th></tr></thead><tbody><tr><td>0.15</td><td>リセットしたあと、常駐していないのに「Already installed.」と出て常駐できないことがあったのを直す(前回のデータがメモリーに残っていたため)。</td></tr><tr><td>0.14</td><td>入れ替えをハードで検出できるドライブで、「入れ替えていない」の直後のセクタ 0 の読み直しを省く(セクタを直接読むツールでのヘッドの往復がなくなる)。<code>/S</code> にその回数を表示。</td></tr><tr><td>0.13</td><td>FAT とルートディレクトリをキャッシュに残す。複製を見つけたときに捨てるのを 1 回にした。</td></tr><tr><td>0.12</td><td>ディスクの入れ替えをハードで検出できるドライブで、問い合わせを省く。<code>/S</code> に、入れ替えの調べ方と省いた回数を表示。</td></tr><tr><td>0.11</td><td><code>/S</code> に、ディスクの形式とボリューム ID を表示。</td></tr><tr><td>0.10</td><td>最初の版。</td></tr></tbody></table></div>
+</main>
+</div>
+</body>
+</html>

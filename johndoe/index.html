@@ -1030,6 +1030,147 @@
 
 <hr class="divider">
 
+<!-- ======================================================= FDCACHE -->
+<section class="soft" id="fdcache" aria-labelledby="fdcache-name">
+  <div class="soft-head">
+    <h2 id="fdcache-name">FDCACHE</h2>
+    <span class="ver" lang="ja">v0.15 評価版 · 2026-12-08</span>
+    <span class="ver" lang="en">v0.15 evaluation · 2026-12-08</span>
+    <span class="platform">MSX turbo R 向け · Nextor 2.1 / 3.0</span>
+  </div>
+  <p class="tagline" lang="ja">Nextor で動く、フロッピーディスク専用のディスクキャッシュ</p>
+  <p class="tagline" lang="en">A disk cache for floppy disks only, running on Nextor</p>
+  <p lang="ja">一度読んだセクタをメモリマッパーに覚えておき、同じところをもう一度読むときにディスクを動かさずに返す常駐ソフトです。MSX-DOS2 には DOS2CASH や LUNA というディスクキャッシュがありますが、どちらも MSX-DOS2 の内部に合わせて作られていて、Nextor では使えません。FDCACHE は、そのうち「フロッピーを安全に速くする」部分だけを、Nextor 2.1 と 3.0 に合わせて新しく作ったものです。</p>
+  <p lang="en">A resident program that keeps the sectors it has seen in mapper memory and answers a second read of the same place without moving the disk. MSX-DOS2 has disk caches (DOS2CASH, LUNA), but both are built around the internals of MSX-DOS2 and cannot be used on Nextor. FDCACHE is a new program for Nextor 2.1 and 3.0 that does one part of their job: making floppies faster, safely.</p>
+  <p lang="ja"><strong>いちばん効くのは MSX turbo R の内蔵ドライブです。</strong>このドライブはディスクの入れ替えをハードで知らせてくれるので、入れ替えていないあいだは FAT もディレクトリもファイルの中身もキャッシュから返せます。入れ替えを知らせる信号のないドライブ(FS-A1WSX など)でも安全に動きますが、約 1 秒あけるたびに FAT とディレクトリを読み直すので、効果は小さくなります。</p>
+  <p lang="en"><strong>It works best with the built-in drive of an MSX turbo R.</strong> That drive reports a disk change in hardware, so as long as the disk stays in, the FAT, the directories and the file contents all come from the cache. On drives without a change signal (the FS-A1WSX, for one) it is still safe, but the FAT and the directories are read again after every pause of about a second, so the gain is smaller.</p>
+
+  <div class="facts">
+    <div>
+      <h3 lang="ja">できること</h3>
+      <h3 lang="en">Features</h3>
+      <ul lang="ja">
+        <li>フロッピーディスクのセクタをメモリマッパーにキャッシュ(16〜1024KB、省略時は空きに合わせて最大 128KB)</li>
+        <li>TPA を減らさない。常駐部もメモリマッパーに置く</li>
+        <li>ディスクの入れ替えは自動で検出。入れ替えの前に手でキャッシュを空にしなくてよい</li>
+        <li>書き込みは溜めずに、必ずその場でディスクに書く</li>
+        <li>turbo R では、入れ替えの問い合わせと、セクタを直接読むツール(FDSAVE など)で起きるブートセクタの読み直しも省く。ヘッドがトラック 0 との間を往復しなくなる</li>
+        <li><code>/S</code> で状態と回数の表示、<code>/F</code> でキャッシュを空に、<code>/R</code> で常駐を解除</li>
+      </ul>
+      <ul lang="en">
+        <li>Caches floppy sectors in mapper memory (16 to 1024 KB; by default up to 128 KB, depending on free memory)</li>
+        <li>Does not reduce the TPA: the resident part lives in mapper memory too</li>
+        <li>Disk changes are found automatically; no need to empty the cache by hand before swapping disks</li>
+        <li>Writes are never held back: every write goes to the disk at once</li>
+        <li>On a turbo R it also skips the disk-change query and the re-read of the boot sector that tools reading sectors directly (FDSAVE and the like) cause, so the head no longer travels to track 0 and back</li>
+        <li><code>/S</code> shows the state and counters, <code>/F</code> empties the cache, <code>/R</code> removes it</li>
+      </ul>
+      <h3 lang="ja">持たないもの</h3>
+      <h3 lang="en">Not included</h3>
+      <ul lang="ja">
+        <li>ハードディスク、SD カード、RAM ディスクのキャッシュ(対象はフロッピーだけ)</li>
+        <li>書き込みを溜める機能、先読み</li>
+        <li>MSX-DOS2 での動作(Nextor 専用)</li>
+      </ul>
+      <ul lang="en">
+        <li>Caching of hard disks, SD cards or RAM disks (floppies only)</li>
+        <li>Delayed writes, read-ahead</li>
+        <li>MSX-DOS2 (Nextor only)</li>
+      </ul>
+    </div>
+    <div>
+      <h3 lang="ja">必要なもの</h3>
+      <h3 lang="en">Requirements</h3>
+      <ul lang="ja">
+        <li>Nextor 2.1 または 3.0 が動いている MSX(MEGA-SCSI 用 Nextor 3 など)</li>
+        <li>メモリマッパーの空き 32KB 以上(大きさを省略するときは 64KB 以上)</li>
+        <li>MSX-DOS 用のディスクドライバで動くフロッピードライブ(本体内蔵のドライブなど)</li>
+      </ul>
+      <ul lang="en">
+        <li>An MSX running Nextor 2.1 or 3.0 (Nextor 3 for the MEGA-SCSI, for example)</li>
+        <li>32 KB or more of free mapper memory (64 KB or more when no size is given)</li>
+        <li>A floppy drive run by an MSX-DOS disk driver (such as the built-in drive)</li>
+      </ul>
+      <h3 lang="ja">確かめた環境</h3>
+      <h3 lang="en">Tested on</h3>
+      <ul lang="ja">
+        <li>実機: FS-A1ST(Nextor 3.0、R800 と Z80)で、常駐と解除、読み書き、ディスクの入れ替え、FDSAVE、リセット後の常駐</li>
+        <li>実機: FS-A1WSX(マッパー 256KB、Nextor 3.0)で、同じ項目と、ディスクコピーで作った複製の入れ替え</li>
+        <li>openMSX: Nextor 3.0 と 2.1.0 での自動試験</li>
+        <li>外付けのフロッピードライブ、2 ドライブに改造した turbo R は確かめていません。どれだけ速くなるかの測定もしていません</li>
+      </ul>
+      <ul lang="en">
+        <li>Real hardware: FS-A1ST (Nextor 3.0, R800 and Z80): install and remove, reads and writes, disk changes, FDSAVE, installing after a reset</li>
+        <li>Real hardware: FS-A1WSX (256 KB mapper, Nextor 3.0): the same, plus swapping a disk for its sector-by-sector copy</li>
+        <li>openMSX: scripted tests on Nextor 3.0 and 2.1.0</li>
+        <li>Not tested: external floppy drives, a turbo R modified to have two drives. The speed gain has not been measured</li>
+      </ul>
+    </div>
+  </div>
+
+  <p lang="ja"><strong>豆知識: BUFFERS とキャッシュソフトの違い。</strong>MSX-DOS2 と Nextor には <code>BUFFERS</code> というコマンドがあり、これもディスクの内容をメモリーに置くしくみです。ただし役割は別で、キャッシュソフトを入れても BUFFERS はそのまま働きます。</p>
+  <p lang="en"><strong>A side note: BUFFERS versus a cache program.</strong> MSX-DOS2 and Nextor have a <code>BUFFERS</code> command, which also keeps disk contents in memory. Its job is a different one, though, and it keeps working as before when a cache program is installed.</p>
+  <div class="facts">
+    <div>
+      <h3>BUFFERS</h3>
+      <ul lang="ja">
+        <li>DOS 自身が作業に使う、セクタ 1 つ分ずつの置き場。標準は 5 個</li>
+        <li>入るのは FAT、ディレクトリ、それにファイルの端の半端な部分。セクタ単位でまとめて読み書きするファイルの中身は、ここを通らずにプログラムのメモリーと直接やりとりする</li>
+        <li>数は <code>BUFFERS 10</code> のように変えられるが、環境変数やファイルを開くためのメモリーと同じ場所から取る。DOS の説明でも、10 より増やしてもあまり効かないとされている</li>
+        <li>5 個では、ファイルの多いフロッピーの DIR に必要な FAT とディレクトリが入りきらない。「DIR のたびにディスクが回る」のはこのため</li>
+      </ul>
+      <ul lang="en">
+        <li>DOS's own work space, one sector each. Five by default</li>
+        <li>They hold the FAT, directories and the odd ends of files. File contents read or written as whole sectors do not pass through them: they go straight to and from the program's memory</li>
+        <li>The number can be changed (<code>BUFFERS 10</code>), but they share their memory with environment items and open files. DOS's own help says more than 10 is unlikely to help much</li>
+        <li>Five are not enough for the FAT and directory sectors a DIR needs on a floppy with many files. That is why the disk spins at every DIR</li>
+      </ul>
+    </div>
+    <div>
+      <h3 lang="ja">キャッシュソフト</h3>
+      <h3 lang="en">A cache program</h3>
+      <ul lang="ja">
+        <li>DOS とディスクドライバの間に入って、読んだセクタを覚えておく。DOS からはディスクが速くなったように見える</li>
+        <li>置き場はメモリマッパーで、桁が違う。FDCACHE の 128KB はセクタ 256 個分</li>
+        <li>FAT やディレクトリだけでなく、ファイルの中身も覚える</li>
+        <li>DOS の外にいるので、ディスクが入れ替わったかどうかを自分で判断しなければならない。キャッシュソフトのむずかしさは、ほとんどここにある</li>
+      </ul>
+      <ul lang="en">
+        <li>Sits between DOS and the disk driver and remembers the sectors that were read. To DOS, the disk just looks faster</li>
+        <li>Lives in mapper memory, on another scale: FDCACHE's 128 KB is 256 sectors</li>
+        <li>Remembers file contents as well as the FAT and directories</li>
+        <li>Being outside DOS, it has to decide for itself whether the disk has been changed. Most of the difficulty of a cache program is right there</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="memo" lang="ja">
+    <span class="memo-label">作業メモ — J.D.</span>
+    <p>事の起こりは別の相談でした。MEGA-SCSI(MSX-DOS2)で大きなファイルをコピーすると、だんだん遅くなる。その原因を追っているうちに、DOS の BUFFERS も関係していると分かりました。依頼人いわく「BUFFERS ってキャッシュだよね。でもキャッシュソフトといえば LUNA や DOS2CASH だよね」。似ているようで別物です(上の豆知識)。話はそこから「そういえば、どちらも Nextor では動かない。動くものがあるといいね」に流れました。相談がいつのまにか注文に変わるのは、この依頼人のいつもの手です。</p>
+    <p>正式な依頼内容は「Nextor 3 で DOS2CASH が動かない。フロッピーだけでいいからキャッシュがほしい」。調べると、DOS2CASH は MSX-DOS2 の中の決まった番地を書き換える作りで、Nextor ではその番地に別のものがあります。直すより作るほうが早い、という結論になりました。</p>
+    <p>Nextor がディスクドライバを呼ぶ場所は 1 か所だけなので、そこに割り込んでいます。難しかったのはキャッシュそのものではなく、「ディスクが入れ替わったか」の判定です。turbo R のドライブは教えてくれますが、FS-A1WSX のドライブは 1 秒もすると「分からない」としか答えません。分からないときは疑う、という作りにしたので、そういう機種では効きが控えめです。依頼人は不満そうでしたが、間違ったディレクトリを見せるよりましです。</p>
+    <p>さる事情通によると、FDSAVE でディスクを吸い出すとヘッドが行ったり来たりして遅い、とのこと。Nextor がセクタを直接読むたびにブートセクタを読み直していたのが原因で、これも省くようにしました。リセットしたあと、常駐していないのに「もう常駐しています」と言い張る不具合を見つけてくれたのも、同じ方です。実機のメモリーは、リセットくらいでは忘れてくれません。</p>
+  </div>
+  <div class="memo" lang="en">
+    <span class="memo-label">Work log — J.D.</span>
+    <p>It began with a different question. Copying a large file on a MEGA-SCSI (MSX-DOS2) gets slower and slower. While chasing the cause, DOS's BUFFERS turned out to play a part. The client: "BUFFERS is a cache, right? But cache software means LUNA or DOS2CASH, doesn't it?" Similar, but not the same thing (see the side note above). From there the talk drifted to "come to think of it, neither runs on Nextor. It would be nice to have one that does." A question quietly turning into an order is this client's usual move.</p>
+    <p>The formal brief: "DOS2CASH won't run on Nextor 3. Floppies only is fine, but I want a cache." DOS2CASH patches fixed addresses inside MSX-DOS2, and on Nextor something else lives at those addresses. Writing a new one was quicker than repairing the old one.</p>
+    <p>Nextor calls the disk driver from exactly one place, so that is where FDCACHE cuts in. The hard part was not the cache but knowing whether the disk had been changed. A turbo R drive tells you. The FS-A1WSX drive answers "no idea" after about a second. When in doubt, FDCACHE distrusts the cache, so on such machines the gain is modest. The client was not pleased, but it beats showing the wrong directory.</p>
+    <p>A well-informed source reported that dumping a disk with FDSAVE was slow, with the head running back and forth. Nextor was re-reading the boot sector after every direct sector read; FDCACHE now skips that too. The same person found the bug where, after a reset, FDCACHE insisted it was already installed when it was not. Real memory does not forget just because you pressed reset.</p>
+  </div>
+
+  <p class="caution" lang="ja"><strong>注意:</strong> 評価版です。Nextor の内部に割り込んで動くので、対応していない版の Nextor では常駐しません。BASIC の DSKO$ のように、Nextor を通さずにセクタを書くプログラムを使ったあとは、<code>FDCACHE /F</code> でキャッシュを空にしてください。FAT もディレクトリも同じで、ファイルの中身だけが違う複製のディスクは見分けられません。大事なディスクは、使う前に写しを取ってください。非公式のソフトです。使用は自己責任でお願いします。説明書は日本語だけです。</p>
+  <p class="caution" lang="en"><strong>Note:</strong> an evaluation release. It hooks into the internals of Nextor and will not install on versions it does not know. After using a program that writes sectors without going through Nextor (DSKO$ in BASIC, for example), empty the cache with <code>FDCACHE /F</code>. A copied disk whose FAT and directories are identical and only the file contents differ cannot be told apart. Make copies of important disks first. Unofficial software; use at your own risk. The manual is in Japanese only.</p>
+
+  <div class="links">
+    <a class="btn primary" href="FDCACHE-v0.15.zip" download><span lang="ja">ダウンロード</span><span lang="en">Download</span> <small>zip · 312 KB</small></a>
+    <a class="btn ghost" href="fdcache_manual.html" lang="ja">説明書</a>
+    <a class="btn ghost" href="fdcache_manual.html" lang="en">Manual (Japanese)</a>
+  </div>
+</section>
+
+<hr class="divider">
+
 <footer class="colophon">
   <p lang="ja">Nextor は Konamiman 氏の作品で、MSX-DOS は MSX Licensing Corporation の著作物です(<a href="https://github.com/Konamiman/Nextor">Nextor</a>)。MEGA-SCSI 用 Nextor 3 の ROM イメージは Nextor の使用条件に従います(商用利用は不可)。MEGA-SCSI は<a href="http://www.hat.hi-ho.ne.jp/tujikawa/ese/">似非職人工房</a>の製品です。</p>
   <p lang="en">Nextor is Konamiman's work, and MSX-DOS is (c) MSX Licensing Corporation (<a href="https://github.com/Konamiman/Nextor">Nextor</a>). The Nextor 3 ROM images for the MEGA-SCSI follow the Nextor license (no commercial use). The MEGA-SCSI is a product of <a href="http://www.hat.hi-ho.ne.jp/tujikawa/ese/">ESE Artists' Factory</a>.</p>
@@ -1041,6 +1182,8 @@
   <p lang="en">MCPLAYER's driver addresses were found by matching against Roberto Vargas' disassembly of the Illusion City driver (mcdrv.asm, published on Manuel Pazos' website). Thanks: Manuel Pazos (MCDRV.COM, PCPLAYER for Windows), Patriek Lesparre. Fonts: "k8x12" and "k6x8" by Num Kadoma.</p>
   <p lang="ja">NM の操作と画面は MultiMente(MOGU 氏)にならっています。MultiMente のプログラムとファイルは含みません(MultiMente は <a href="https://www.gigamix.jp/">GIGAMIX さんのサイト</a>で配布されています)。同梱の NMFONT.DAT は、門真 なむ 氏の<a href="https://littlelimit.net/misaki.htm">美咲フォント</a>を変換したものです。V9968 版の NMFONT12.DAT は、<a href="http://openlab.ring.gr.jp/efont/shinonome/">東雲フォント</a>を MSX-View のフォント ROM の並びにした、門真 なむ 氏の「MSXView 漢字カートリッジ互換 ROM」から取り出したものです。View フォントの読み方は「<a href="http://www.yo.rim.or.jp/~anaka/AtoC/index32.htm">Let's use View font</a>」(A to C 氏)の資料によります。</p>
   <p lang="en">NM's keys and screens follow MultiMente (by MOGU); no MultiMente program or file is included (MultiMente is distributed on the <a href="https://www.gigamix.jp/">GIGAMIX site</a>). The included NMFONT.DAT is converted from the <a href="https://littlelimit.net/misaki.htm">Misaki font</a> by Num Kadoma. NMFONT12.DAT of the V9968 build is taken from Num Kadoma's "MSXView kanji cartridge compatible ROM", which is the <a href="http://openlab.ring.gr.jp/efont/shinonome/">Shinonome font</a> in the layout of the MSX-View font ROM. Reading the View font follows the "<a href="http://www.yo.rim.or.jp/~anaka/AtoC/index32.htm">Let's use View font</a>" notes by A to C.</p>
+  <p lang="ja">FDCACHE の説明書で比べている DOS2CASH は TSUYOSHI 氏、LUNA は ROCKET-MACHINE 氏の作品です。どちらのプログラムも FDCACHE には含みません。</p>
+  <p lang="en">DOS2CASH (by TSUYOSHI) and LUNA (by ROCKET-MACHINE), compared in the FDCACHE manual, are their authors' works; neither program is part of FDCACHE.</p>
   <p>All music © MICRO CABIN Corp. Dragon Quest is a registered trademark of SQUARE ENIX CO., LTD. MSX is a trademark of MSX Licensing Corporation.</p>
   <p class="signoff" lang="ja">依頼人へ: 次の注文は、もう少し仕様を固めてから持ってきてください。 — ジョン・ドウ</p>
   <p class="signoff" lang="en">To the client: next time, pin down the spec before you call me. — John Doe</p>
