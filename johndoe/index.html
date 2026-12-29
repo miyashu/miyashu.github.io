@@ -742,8 +742,8 @@
 <section class="soft" id="nm" aria-labelledby="nm-name">
   <div class="soft-head">
     <h2 id="nm-name">NM (Next Maintenance)</h2>
-    <span class="ver" lang="ja">v0.99r 評価版 · 2026-12-22</span>
-    <span class="ver" lang="en">v0.99r evaluation · 2026-12-22</span>
+    <span class="ver" lang="ja">v0.99s 評価版 · 2026-12-29</span>
+    <span class="ver" lang="en">v0.99s evaluation · 2026-12-29</span>
     <span class="platform">MSX2 以降 · MSX-DOS2 / Nextor</span>
   </div>
   <p class="tagline" lang="ja">MSX-DOS2 と Nextor で動く、左右 2 画面のファイル管理ツール</p>
@@ -783,6 +783,7 @@
         <li>色、拡張子別の色分け、半角フォント、キーの置き換え、スクリーンセーバーなどの設定(NMCFG.DAT、環境変数)</li>
         <li>漢字を使わない ANK 専用の動作(<code>KANJI = OFF</code>。日本語仕様でない本体では自動)。この時は NM.COM と NM.OVL だけで動く</li>
         <li>ドライブが 1 台の本体で A: と B: を使い分ける時の、ディスクの入れ替えの案内</li>
+        <li>ドライブの空きと大きさは、約 9.5GB 以上なら GB で表示。FAT でないドライブ(ファイルサーバーのフォルダをドライブとして見せるものなど)では、並び順の書き込みとボリューム名の変更はしない</li>
         <li>ESERAMair(bucchi 氏作の WiFi 付き似非 RAM ディスク)があれば、起動時にそこから時刻を取って時計を合わせる(<code>NTP = ON</code>)。現時点での ESERAMair の作りに合わせたものなので、将来、変更されたり使えなくなったりする可能性があります</li>
       </ul>
       <ul lang="en">
@@ -798,6 +799,7 @@
         <li>Settings (NMCFG.DAT, environment): colours, colours by extension, a font file for half-width characters, key mapping, screen saver and more</li>
         <li>ANK mode without kanji (<code>KANJI = OFF</code>; automatic on machines that are not Japanese models). Then NM.COM and NM.OVL are all it needs</li>
         <li>The "insert disk" prompt when one drive stands for A: and B:</li>
+        <li>Free space and size of a drive are shown in GB from about 9.5 GB. On a drive that is not FAT (a folder of a file server shown as a drive, for example), NM does not write the order of a directory or change the volume name</li>
         <li>With an ESERAMair (the WiFi ESE-RAM cartridge by bucchi), NM can set the clock from it at start-up (<code>NTP = ON</code>). This follows how the ESERAMair works at present; it may change or stop working in the future</li>
       </ul>
       <h3 lang="ja">持たないもの、まだのもの</h3>
@@ -834,6 +836,8 @@
         <li>v0.99p の直し(一覧は大文字、外部コマンドの前後で表示の状態を保つ)は openMSX で確認。実機(ESERAMair の似非 RAM ディスク)では、一覧と Name の行の表示、1 画面のまま外部コマンドから戻ることを確認</li>
         <li>v0.99q の直し(<code>SIDES = 1</code> で起動して 2 画面にし、外部コマンドから戻った時の分割線)は、openMSX と同じ実機で確認</li>
         <li>v0.99r の直し(マークが無い時の <code>$T</code>)は openMSX で確認。実機では、頼んだ本人が確認</li>
+        <li>v0.99s の直し(容量の表示、FAT でないドライブ)は、openMSX で v0.99r と同じ操作を 51 通り流して比べ、実機では ESERAMair の SMB 版(v0.7-smb、directory モード)で確認</li>
+        <li>V9968 版の v0.99s は、openMSX で起動と容量の値だけ確認。実機では未確認</li>
         <li>ESERAMair の似非 RAM ディスク(MSX-DOS2)からの起動でも確認(時刻合わせ、V9968 版の小文字の名前)</li>
         <li>openMSX: MSX-DOS2、Nextor 2.1、Nextor 3 で、キー操作を自動で流す試験</li>
         <li>128KB の本体では確認できていません</li>
@@ -844,6 +848,8 @@
         <li>The changes of v0.99p (list in upper case, the display state kept over an external command): openMSX; on real hardware (ESE-RAM disk of an ESERAMair) the list, the Name line, and coming back from an external command with one side still shown</li>
         <li>The fix of v0.99q (the line between the two sides after an external command, when NM was started with <code>SIDES = 1</code> and switched to two sides): openMSX and the same real hardware</li>
         <li>The change of v0.99r (<code>$T</code> with no file marked): openMSX; on real hardware by the person who asked for it</li>
+        <li>The changes of v0.99s (drive sizes, drives that are not FAT): 51 runs of the same operations compared with v0.99r in openMSX; on real hardware with the SMB firmware of an ESERAMair (v0.7-smb, directory mode)</li>
+        <li>The V9968 build of v0.99s: only the start-up and the size values in openMSX; not on real hardware</li>
         <li>Also started from the ESE-RAM disk of an ESERAMair (MSX-DOS2): the clock, and the lower-case names in the V9968 build</li>
         <li>openMSX: scripted key tests on MSX-DOS2, Nextor 2.1 and Nextor 3</li>
         <li>Not tested on a machine with 128 KB of RAM</li>
@@ -861,6 +867,7 @@
      <p>と書いたその日のうちに、さる事情通から返事が来ました。一覧は元の大文字のほうがよい、とのこと。小文字で出ているファイルの名前を変えようとすると、入力欄には大文字で出て、そのまま [RETURN] を押すと「同じ名前がある」と叱られる。言われてみればそのとおりです。依頼人は「要求をちょっと読み違えました」と言っています。読み違えたのが誰なのかは、あえて聞いていません。v0.99p では、一覧は 8.3 形式の大文字に戻し、小文字の綴りは Name の行にだけ出します。長い名前と同じ扱いです。もう 1 つ、「外部コマンドから戻ると、1 画面にしていたのが設定ファイルの状態に戻ってしまう」。これも直しました。ついでに、並び順と色分けも戻るようにしてあります。こちらは誰にも頼まれていません。</p>
      <p>その日のうちに、もう 1 通。「起動時から 1 画面の設定で、2 画面にしてから外部コマンドを実行すると、戻った時に中央の線が無い」。前の状態を思い出すより先に、枠を描いていました。順番を間違えたのは私です。v0.99q で直しました。頼まれていないことまでやる前に、頼まれたことを確かめるべきでした。</p>
      <p>しばらくして、今度はさる消息筋から。「<code>vgmplay $T</code> と書いておくと、MultiMente はマークが無くてもカーソルの曲を鳴らす。NM は何も起きない」。何も起きないのは、マークが 0 個なら 0 回繰り返す、という理屈としては正しい動きでした。正しくても役に立たないので、v0.99r で MultiMente と同じにしています。この 15 バイトで、常駐部の空きはちょうど 0 になりました。ついでに「続けて鳴らせるのは 4 曲くらい」とも言われましたが、こちらは別のアプリで鳴らすから要らない、とのこと。助かりました。</p>
+     <p>年の瀬に、依頼人が ESERAMair の SMB 版を試し始めました。ファイルサーバーのフォルダが、そのまま A: になるという代物です。NM で開くと、空きは 2478G。7 桁の欄に入りきらないので、約 9.5GB から先は GB で出すことにしました。フロッピーの時代に書いた欄に、テラバイトが来るとは思いませんでした。もう 1 つ、そういうドライブには FAT がありません。並び順の書き込みとボリューム名の変更はディスクを直接書き換えるので、FAT でないと分かったら手を出さないようにしています。v0.99s です。</p>
   </div>
   <div class="memo" lang="en">
     <span class="memo-label">Work log — J.D.</span>
@@ -872,13 +879,14 @@
      <p>The very day I wrote that, the same someone answered: the list had better stay in capitals. Try to rename a file shown in lower case, and the input line offers the name in capitals; press [RETURN] and you are told the name exists already. Quite right. The client says "I misread the request a little." I have not asked who exactly did the misreading. In v0.99p the list is back to 8.3 names in capitals, and the lower-case spelling appears on the Name line only, just as long names do. The other remark: after an external command, NM came back as the settings file says, not as it was. Fixed as well, and the sort order and the colour mode now come back too. Nobody asked for those.</p>
      <p>One more message the same day: with the setting that starts on one side, switch to two sides, run an external command, and the line down the middle is gone on return. NM drew the frame before it remembered how things had been. That order was my mistake; v0.99q puts it right. Before doing what nobody asked for, I should have checked what somebody did.</p>
      <p>Some time later, word from the well-informed source: with <code>vgmplay $T</code>, MultiMente plays the song under the cursor when nothing is marked; NM does nothing. Doing nothing was logically correct: no marks, no repetitions. Correct and useless, so v0.99r does what MultiMente does. Those 15 bytes brought the free room of the resident part to exactly zero. The same message said that only about four songs can be played in a row, but another program will do that job, I was told. A relief.</p>
+     <p>At the end of the year the client started trying the SMB firmware of the ESERAMair: a folder on a file server becomes drive A: as it is. Opened in NM, it had 2478G free. That does not fit a field of seven digits, so from about 9.5 GB on NM now counts in GB. I did not expect terabytes in a field written for floppies. And such a drive has no FAT. Writing the order of a directory and changing the volume name work on the disk itself, so NM keeps its hands off once it sees the drive is not FAT. That is v0.99s.</p>
   </div>
 
   <p class="caution" lang="ja"><strong>注意:</strong> 評価版です。動作を確かめきれていない部分があります。大事なディスクでは、書き込みを伴う操作の前にバックアップを取ってください。とくに並びの書き込み([Y])とパーティション切替([P])は、消えてもよいディスクで試してください。非公式のソフトです。使用は自己責任でお願いします。画面の表示は英語です。説明書は日本語と英語があります。</p>
   <p class="caution" lang="en"><strong>Note:</strong> this is an evaluation version and parts of it are not fully tested. Back up important disks before trying anything that writes; try writing the sorted order ([Y]) and partition switching ([P]) on a disk you can afford to lose. Unofficial software; use at your own risk. The program's own messages are in English, and so is one edition of the manual.</p>
 
   <div class="links">
-    <a class="btn primary" href="NM-v0.99r-20261222.zip" download><span lang="ja">ダウンロード</span><span lang="en">Download</span> <small>zip · 1.0 MB</small></a>
+    <a class="btn primary" href="NM-v0.99s-20261229.zip" download><span lang="ja">ダウンロード</span><span lang="en">Download</span> <small>zip · 1.0 MB</small></a>
     <a class="btn ghost" href="nm_manual.html" lang="ja">取扱説明書</a>
     <a class="btn ghost" href="nm_manual_en.html" lang="en">Manual</a>
     <a class="btn ghost" href="nm_compare.html" lang="ja">MM との比較</a>
@@ -904,7 +912,7 @@
     <li>The V9968 is still under development; later changes to it may break this build</li>
   </ul>
   <div class="links">
-    <a class="btn primary" href="NM-V9968-v0.99r-20261222.zip" download><span lang="ja">V9968 版をダウンロード</span><span lang="en">Download the V9968 build</span> <small>zip · 291 KB</small></a>
+    <a class="btn primary" href="NM-V9968-v0.99s-20261229.zip" download><span lang="ja">V9968 版をダウンロード</span><span lang="en">Download the V9968 build</span> <small>zip · 291 KB</small></a>
     <a class="btn ghost" href="nm68_readme.html" lang="ja">V9968 版の説明</a>
     <a class="btn ghost" href="nm68_readme.html" lang="en">Notes on the V9968 build (Japanese)</a>
   </div>
